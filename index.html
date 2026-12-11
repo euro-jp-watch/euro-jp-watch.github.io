@@ -34,6 +34,11 @@ details summary{cursor:pointer;font-weight:700;font-size:18px}
 <div class="panel">
 <label>寝る時刻の目安：<span id="bedLabel">2:00</span></label>
 <input id="bed" type="range" min="22" max="30" step="0.5" value="26">
+<div class="row" id="weekRow">
+<button data-week="this" class="on">今週</button>
+<button data-week="next">来週</button>
+<button data-week="all">2週分全部</button>
+</div>
 <div class="row" id="leagueRow">
 <button data-league="all" class="on">全リーグ</button>
 <button data-league="プレミア">プレミア</button>
@@ -75,7 +80,23 @@ details summary{cursor:pointer;font-weight:700;font-size:18px}
 const BIG6=["アーセナル","チェルシー","リヴァプール","マンチェスター・シティ","マンチェスター・ユナイテッド","トッテナム"];
 const STREAM={"プレミア":"U-NEXT","ラ・リーガ":"U-NEXT / DAZN","ブンデスリーガ":"DAZN","セリエA":"DAZN","リーグ・アン":"DAZN","チャンピオンズリーグ":"WOWOW","ヨーロッパリーグ":"WOWOW","カンファレンスリーグ":"WOWOW","カップ戦":"DAZN"};
 let games=[];
-let filter="watchable",league="all";
+let filter="watchable",league="all",week="this";
+function gameDay(g){
+ if(g.day)return new Date(g.day+"T00:00:00");
+ const m=g.date.match(/(\d+)\/(\d+)/);if(!m)return null;
+ const now=new Date();let d=new Date(now.getFullYear(),+m[1]-1,+m[2]);
+ if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()-60))d.setFullYear(d.getFullYear()+1);
+ if(g.start>=24)d.setDate(d.getDate()-1);
+ return d;
+}
+function weekRange(){
+ const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const dow=(today.getDay()+6)%7; // Mon=0
+ const monday=new Date(today);monday.setDate(today.getDate()-dow);
+ const nextMonday=new Date(monday);nextMonday.setDate(monday.getDate()+7);
+ const afterNext=new Date(monday);afterNext.setDate(monday.getDate()+14);
+ return{monday,nextMonday,afterNext};
+}
 const grid=document.getElementById("grid"),bed=document.getElementById("bed"),bedLabel=document.getElementById("bedLabel");
 function fmt(v){let h=Math.floor(v)%24,m=Math.round((v%1)*60);if(m===60){h=(h+1)%24;m=0}return h+":"+String(m).padStart(2,"0")}
 function score(g){
@@ -87,7 +108,11 @@ function score(g){
 }
 function render(){
  bedLabel.textContent=fmt(+bed.value);
+ const wr=weekRange();
  let list=games.map(g=>({...g,s:score(g),big6:BIG6.includes(g.home)||BIG6.includes(g.away)})).filter(g=>{
+   if(week!=="all"){const d=gameDay(g);if(!d)return false;
+     if(week==="this"&&!(d>=wr.monday&&d<wr.nextMonday))return false;
+     if(week==="next"&&!(d>=wr.nextMonday&&d<wr.afterNext))return false;}
    if(league!=="all"&&(g.league||"プレミア")!==league)return false;
    if(filter==="watchable")return g.start+2<=+bed.value;
    if(filter==="derby")return g.derby;
@@ -110,6 +135,10 @@ function render(){
 document.querySelectorAll("button[data-filter]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("button[data-filter]").forEach(x=>x.classList.remove("on"));
  b.classList.add("on");filter=b.dataset.filter;render();
+});
+document.querySelectorAll("button[data-week]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("button[data-week]").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");week=b.dataset.week;render();
 });
 document.querySelectorAll("button[data-league]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("button[data-league]").forEach(x=>x.classList.remove("on"));
