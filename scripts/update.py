@@ -117,7 +117,7 @@ def main():
                 "likely": 0.7,
                 "league": league,
                 "jp": bool(players),
-                "note": "出場は未確定。直近の出場状況は公式情報を確認。" if players else "",
+                "note": "",
                 "_sort": kickoff.isoformat(),
             })
 
