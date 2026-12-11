@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 01:55",
+ "updated": "2026-12-12 02:00",
  "period": "12/12〜12/26",
  "games": [
   {
@@ -164,8 +164,8 @@
    "start": 24.75,
    "home": "AZ",
    "away": "NEC",
-   "players": "小川航基",
-   "derby": false,
+   "players": "毎熊晟矢・市原吏音・小川航基",
+   "derby": true,
    "likely": 0.7,
    "league": "エールディヴィジ",
    "jp": true,
@@ -363,6 +363,19 @@
    "derby": false,
    "likely": 0.7,
    "league": "プレミア",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-19",
+   "date": "12/20(日) 0:30",
+   "start": 24.5,
+   "home": "SBV Excelsior",
+   "away": "AZ",
+   "players": "毎熊晟矢・市原吏音",
+   "derby": false,
+   "likely": 0.7,
+   "league": "エールディヴィジ",
    "jp": true,
    "note": "出場は未確定。直近の出場状況は公式情報を確認。"
   },
