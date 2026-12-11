@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>欧州サッカー 日本人選手ウォッチ</title>
+<style>
+:root{color-scheme:light dark;--bg:#0b1020;--card:#151c33;--text:#eef2ff;--mut:#aab6d3;--acc:#37d99a;--warn:#ffb454;--line:#2a3557}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(160deg,#0b1020,#101a38);color:var(--text)}
+.wrap{max-width:880px;margin:auto;padding:28px 18px 48px}h1{font-size:28px;margin:0 0 8px}.sub{color:var(--mut);line-height:1.7}
+.panel{background:rgba(21,28,51,.92);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0}
+label{font-weight:700}input[type=range]{width:100%;accent-color:var(--acc)}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{border:1px solid var(--line);background:#0f1730;color:var(--text);border-radius:999px;padding:9px 14px;cursor:pointer}button.on{background:var(--acc);color:#06251a;font-weight:800;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.time{color:var(--acc);font-weight:800}.match{font-size:19px;font-weight:800;line-height:1.45;margin:8px 0}
+.players{color:var(--mut);line-height:1.65}.score{font-size:34px;font-weight:900;margin-top:12px}.score small{font-size:13px;color:var(--mut)}
+.bar{height:8px;background:#263154;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#37d99a,#57b7ff)}
+.note{font-size:13px;color:var(--mut);line-height:1.7}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin:8px 5px 0 0;font-size:12px;color:var(--mut)}
+.card.late{opacity:.5}.tag.late{color:var(--warn);border-color:var(--warn)}
+a{color:#7dd7ff}code{background:#0a0f22;padding:2px 6px;border-radius:6px}
+</style></head><body><div class="wrap">
+<h1>欧州サッカー 日本人選手ウォッチ</h1>
+<p class="sub">今週、欧州5大リーグ・チャンピオンズリーグ・ヨーロッパリーグ・カンファレンスリーグ・カップ戦で日本人選手が出る試合（プレミアリーグはビッグ6の試合も含む）を、開始時刻・日本人対決・直近の出場状況から「観る価値」でスコア化して並べ替えるページ。週末だけでなくミッドウィークの試合も含む。就寝時刻の目安を動かすと、観られる試合とスコアが変わる。</p>
+
+<div class="panel">
+<label>寝る時刻の目安：<span id="bedLabel">2:00</span></label>
+<input id="bed" type="range" min="22" max="30" step="0.5" value="26">
+<div class="row" id="leagueRow">
+<button data-league="all" class="on">全リーグ</button>
+<button data-league="プレミア">プレミア</button>
+<button data-league="ブンデスリーガ">ブンデス</button>
+<button data-league="ラ・リーガ">ラ・リーガ</button>
+<button data-league="リーグ・アン">リーグ・アン</button>
+<button data-league="セリエA">セリエA</button>
+<button data-league="チャンピオンズリーグ">CL</button>
+<button data-league="ヨーロッパリーグ">EL</button>
+<button data-league="カンファレンスリーグ">ECL</button>
+<button data-league="カップ戦">カップ戦</button>
+</div>
+<div class="row" id="filterRow">
+<button data-filter="all">全部</button>
+<button data-filter="watchable" class="on">寝る前に終わる</button>
+<button data-filter="derby">日本人対決</button>
+<button data-filter="big6">ビッグ6</button>
+<button data-filter="likely">出場期待が高め</button>
+<button data-filter="jpcom">日本語解説</button>
+<button data-filter="unext">U-NEXTで観られる</button>
+</div>
+<p class="note">リーグと条件を組み合わせて絞り込める。就寝後に開始する試合は薄く表示され、「見逃し配信向き」と区別される。</p>
+</div>
+
+<div id="grid" class="grid"></div>
+
+<div class="panel">
+<h2>スコアの仕組み</h2>
+<p class="note">
+「観る価値」は100点満点で、開始・終了時刻が就寝目安に収まるか（40点）、日本人選手同士の対決かどうか（25点）、直近の出場状況から見た出場期待（35点）で計算する。<br>
+「日本語解説」タグは、U-NEXTサッカーパックで日本語実況・解説が確認できた試合に付く。配信先は2026-27シーズンの日本国内の放映権に基づく目安で、プレミアリーグとラ・リーガはU-NEXT、ブンデスリーガ・セリエA・リーグ・アン・カラバオカップはDAZN、チャンピオンズリーグ・ヨーロッパリーグ・カンファレンスリーグはWOWOW。ブンデスリーガはABEMAで一部試合の無料配信もある。
+</p>
+<p class="note">対象は2026年12月12日（土）〜16日（水）の試合。チャンピオンズリーグは年内の日程を終えており、次節は2027年1月19日・20日。ヨーロッパリーグも次節は2027年1月22日。日程・出場状況は2026年12月11日時点の公開情報に基づく。出場は確定ではないため、観戦前に各リーグ・配信サービスの公式情報を確認してほしい。</p>
+</div>
+</div>
+<script>
+const BIG6=["アーセナル","チェルシー","リヴァプール","マンチェスター・シティ","マンチェスター・ユナイテッド","トッテナム"];
+const STREAM={"プレミア":"U-NEXT","ラ・リーガ":"U-NEXT / DAZN","ブンデスリーガ":"DAZN","セリエA":"DAZN","リーグ・アン":"DAZN","チャンピオンズリーグ":"WOWOW","ヨーロッパリーグ":"WOWOW","カンファレンスリーグ":"WOWOW","カップ戦":"DAZN"};
+const games=[
+ {date:"12/13(日) 0:00",start:24,home:"リヴァプール",away:"リーズ",players:"遠藤航 / 田中碧",derby:true,likely:.55,jpcom:true,note:"日本人対決。ただし遠藤は直近ベンチ外が続く。田中は出場機会あり。"},
+ {date:"12/13(日) 0:00",start:24,home:"イプスウィッチ",away:"ニューカッスル",players:"前田大然",derby:false,likely:.55,jpcom:true,note:"前田は途中出場が中心。0時開始は観やすい。"},
+ {date:"12/13(日) 23:00",start:23,home:"ブライトン",away:"エヴァートン",players:"三笘薫",derby:false,likely:.15,note:"三笘は12/11もベンチ外・怪我。時刻は最高だが出場期待は低い。"},
+ {date:"12/14(月) 1:30",start:25.5,home:"コヴェントリー",away:"アストン・ヴィラ",players:"坂元達裕 / 鈴木彩艶",derby:true,likely:.95,note:"2人とも直近フル出場。内容は今週末いちばん濃いが、終了は3時半ごろ。"},
+ {date:"12/14(月) 4:00",start:28,home:"クリスタル・パレス",away:"マンチェスター・ユナイテッド",players:"鎌田大地・冨安健洋",derby:false,likely:.75,jpcom:true,note:"鎌田は出場継続、冨安は12/11に復帰出場。ただし4時開始。"},
+ {date:"12/15(火) 5:00",start:29,home:"ハル・シティ",away:"トッテナム",players:"守田英正",derby:false,likely:.25,note:"守田は直近ベンチ外・怪我。5時開始で現実的には見逃し配信向き。"},
+ {date:"12/13(日) 2:30",start:26.5,home:"マンチェスター・シティ",away:"チェルシー",players:"日本人選手なし",derby:false,likely:.6,jp:false,jpcom:true,note:"ビッグ6同士の対戦。ただし2:30開始で就寝後。"},
+ {date:"12/13(日) 23:00",start:23,home:"アーセナル",away:"ボーンマス",players:"日本人選手なし",derby:false,likely:.5,jp:false,note:"23時開始で観やすい時間帯。"},
+ {date:"12/12(土) 4:30",start:28.5,home:"ハンブルガーSV",away:"シャルケ",players:"田中聡",derby:false,likely:.6,league:"ブンデスリーガ",note:"就寝後開始。"},
+ {date:"12/13(日) 23:30",start:23.5,home:"マインツ",away:"フライブルク",players:"佐野海舟 / 鈴木唯人・山本理仁・後藤啓介",derby:true,likely:.85,league:"ブンデスリーガ",note:"日本人4人が絡む。終了は1:30ごろ。"},
+ {date:"12/14(月) 1:30",start:25.5,home:"ホッフェンハイム",away:"バイエルン",players:"伊藤洋輝",derby:false,likely:.6,league:"ブンデスリーガ",note:"終了は3:30ごろ。"},
+ {date:"12/14(月) 2:30",start:26.5,home:"レアル・ソシエダ",away:"ヘタフェ",players:"久保建英",derby:false,likely:.85,league:"ラ・リーガ",note:"就寝後開始。"},
+ {date:"12/13(日) 23:00",start:23,home:"リール",away:"ロリアン",players:"上田綺世",derby:false,likely:.8,league:"リーグ・アン",note:"23時開始で観やすい。"},
+ {date:"12/14(月) 1:15",start:25.25,home:"モナコ",away:"レンヌ",players:"南野拓実",derby:false,likely:.7,league:"リーグ・アン",note:"終了は3:15ごろ。"},
+ {date:"12/14(月) 4:45",start:28.75,home:"ル・アーヴル",away:"ル・マン",players:"瀬古歩夢",derby:false,likely:.7,league:"リーグ・アン",note:"就寝後開始。見逃し向き。"},
+ {date:"12/16(水) 4:45",start:28.75,home:"クリスタル・パレス",away:"サンダーランド",players:"鎌田大地",derby:false,likely:.7,league:"カップ戦",note:"カラバオカップ準々決勝。就寝後開始。"}
+];
+let filter="watchable",league="all";
+const grid=document.getElementById("grid"),bed=document.getElementById("bed"),bedLabel=document.getElementById("bedLabel");
+function fmt(v){let h=Math.floor(v)%24,m=Math.round((v%1)*60);if(m===60){h=(h+1)%24;m=0}return h+":"+String(m).padStart(2,"0")}
+function score(g){
+ const end=g.start+2, bedtime=+bed.value;
+ let timeScore=end<=bedtime?40:Math.max(0,40-(end-bedtime)*18);
+ let derby=g.derby?25:10;
+ let likely=g.likely*35;
+ return Math.round(timeScore+derby+likely);
+}
+function render(){
+ bedLabel.textContent=fmt(+bed.value);
+ let list=games.map(g=>({...g,s:score(g),big6:BIG6.includes(g.home)||BIG6.includes(g.away)})).filter(g=>{
+   if(league!=="all"&&(g.league||"プレミア")!==league)return false;
+   if(filter==="watchable")return g.start+2<=+bed.value;
+   if(filter==="derby")return g.derby;
+   if(filter==="big6")return g.big6;
+   if(filter==="likely")return g.likely>=.7;
+   if(filter==="jpcom")return g.jpcom;
+   if(filter==="unext")return (g.stream||STREAM[g.league||"プレミア"]||"").includes("U-NEXT");
+   return true;
+ }).sort((a,b)=>b.s-a.s);
+ const bedtime=+bed.value;
+ grid.innerHTML=list.length?list.map(g=>`<article class="card${g.start>=bedtime?' late':''}">
+   <div class="time">${g.date} キックオフ（終了目安 ${fmt(g.start+2)}）</div>
+   <div class="match">${g.home} vs ${g.away}</div>
+   <div class="players">${g.players}<br>${g.note}</div>
+   ${g.start>=bedtime?'<span class="tag late">就寝後開始・見逃し配信向き</span>':(g.start+2>bedtime?'<span class="tag late">終了が就寝後</span>':'')}${g.derby?'<span class="tag">日本人対決</span>':''}${g.big6?'<span class="tag">ビッグ6</span>':''}${g.jpcom?'<span class="tag">日本語解説</span>':''}<span class="tag">${g.league||"プレミア"}</span><span class="tag">配信：${g.stream||STREAM[g.league||"プレミア"]||"未確認"}</span>${g.jp===false?'<span class="tag">日本人なし</span>':`<span class="tag">出場期待 ${Math.round(g.likely*100)}%</span>`}
+   <div class="score">${g.s}<small> / 100 観る価値</small></div>
+   <div class="bar"><i style="width:${g.s}%"></i></div>
+ </article>`).join(""):'<div class="panel">条件に合う試合なし。寝る時刻を後ろにずらすと出てくる。</div>';
+}
+document.querySelectorAll("button[data-filter]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("button[data-filter]").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");filter=b.dataset.filter;render();
+});
+document.querySelectorAll("button[data-league]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("button[data-league]").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");league=b.dataset.league;render();
+});
+bed.oninput=render;render();
+</script></body></html>
