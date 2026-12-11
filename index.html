@@ -56,6 +56,7 @@ details summary{cursor:pointer;font-weight:700;font-size:18px}
 <button data-filter="likely">出場期待が高め</button>
 <button data-filter="jpcom">日本語解説</button>
 <button data-filter="unext">U-NEXTで観られる</button>
+<button data-filter="dazn">DAZNで観られる</button>
 </div>
 <p class="note">リーグ・条件は複数選択可。就寝後開始の試合は薄く表示。</p>
 </div>
@@ -120,6 +121,7 @@ function render(){
      if(f==="likely"&&!(g.likely>=.7))return false;
      if(f==="jpcom"&&!g.jpcom)return false;
      if(f==="unext"&&!(g.stream||STREAM[g.league||"プレミア"]||"").includes("U-NEXT"))return false;
+     if(f==="dazn"&&!(g.stream||STREAM[g.league||"プレミア"]||"").includes("DAZN"))return false;
    }
    return true;
  }).sort((a,b)=>b.s-a.s);
