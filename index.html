@@ -129,7 +129,7 @@ function render(){
  grid.innerHTML=list.length?list.map(g=>`<article class="card${g.start>=bedtime?' late':''}">
    <div class="time">${g.date} キックオフ（終了目安 ${fmt(g.start+2)}）</div>
    <div class="match">${g.home} vs ${g.away}</div>
-   <div class="players">${g.players}<br>${g.note}</div>
+   <div class="players">${g.players}</div>
    ${g.start>=bedtime?'<span class="tag late">就寝後開始・見逃し配信向き</span>':(g.start+2>bedtime?'<span class="tag late">終了が就寝後</span>':'')}${g.derby?'<span class="tag">日本人対決</span>':''}${g.big6?'<span class="tag">注目クラブ</span>':''}${g.jpcom?'<span class="tag">日本語解説</span>':''}<span class="tag">${g.league||"プレミア"}</span><span class="tag">配信：${g.stream||STREAM[g.league||"プレミア"]||"未確認"}</span>${g.jp===false?'<span class="tag">日本人なし</span>':`<span class="tag">出場期待 ${Math.round(g.likely*100)}%</span>`}
    <div class="score">${g.s}<small> / 100 観る価値</small></div>
    <div class="bar"><i style="width:${g.s}%"></i></div>
