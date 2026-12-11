@@ -19,6 +19,7 @@ a{color:#7dd7ff}code{background:#0a0f22;padding:2px 6px;border-radius:6px}
 <h1>欧州サッカー 日本人選手ウォッチ</h1>
 <p class="sub">今週、欧州5大リーグ・チャンピオンズリーグ・ヨーロッパリーグ・カンファレンスリーグ・カップ戦で日本人選手が出る試合（プレミアリーグはビッグ6の試合も含む）を、開始時刻・日本人対決・直近の出場状況から「観る価値」でスコア化して並べ替えるページ。週末だけでなくミッドウィークの試合も含む。就寝時刻の目安を動かすと、観られる試合とスコアが変わる。</p>
 
+<p class="sub" id="period">対象期間：読み込み中</p>
 <div class="panel">
 <label>寝る時刻の目安：<span id="bedLabel">2:00</span></label>
 <input id="bed" type="range" min="22" max="30" step="0.5" value="26">
@@ -54,7 +55,7 @@ a{color:#7dd7ff}code{background:#0a0f22;padding:2px 6px;border-radius:6px}
 「観る価値」は100点満点で、開始・終了時刻が就寝目安に収まるか（40点）、日本人選手同士の対決かどうか（25点）、直近の出場状況から見た出場期待（35点）で計算する。<br>
 「日本語解説」タグは、U-NEXTサッカーパックで日本語実況・解説が確認できた試合に付く。配信先は2026-27シーズンの日本国内の放映権に基づく目安で、プレミアリーグとラ・リーガはU-NEXT、ブンデスリーガ・セリエA・リーグ・アン・カラバオカップはDAZN、チャンピオンズリーグ・ヨーロッパリーグ・カンファレンスリーグはWOWOW。ブンデスリーガはABEMAで一部試合の無料配信もある。
 </p>
-<p class="note">試合日程は毎日自動更新される（最終更新：<span id="updated">読み込み中</span>）。出場は確定ではないため、観戦前に各リーグ・配信サービスの公式情報を確認してほしい。</p>
+<p class="note">試合日程は毎週日曜に自動更新される（最終更新：<span id="updated">読み込み中</span>）。出場は確定ではないため、観戦前に各リーグ・配信サービスの公式情報を確認してほしい。</p>
 </div>
 </div>
 <script>
@@ -95,11 +96,11 @@ function render(){
 }
 document.querySelectorAll("button[data-filter]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("button[data-filter]").forEach(x=>x.classList.remove("on"));
- b.classList.add("on");filter=b.dataset.filter;fetch('data.json').then(r=>r.json()).then(d=>{games=d.games;document.getElementById('updated').textContent=d.updated;document.getElementById('period').textContent='対象期間：'+d.period+' の試合（最終更新 '+d.updated+'）';render();}).catch(()=>{document.getElementById('updated').textContent='取得失敗';});
+ b.classList.add("on");filter=b.dataset.filter;render();
 });
 document.querySelectorAll("button[data-league]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("button[data-league]").forEach(x=>x.classList.remove("on"));
  b.classList.add("on");league=b.dataset.league;render();
 });
-bed.oninput=render;render();
+bed.oninput=render;fetch('data.json').then(r=>r.json()).then(d=>{games=d.games;document.getElementById('updated').textContent=d.updated;document.getElementById('period').textContent='対象期間：'+d.period+' の試合（最終更新 '+d.updated+'）';render();}).catch(()=>{document.getElementById('updated').textContent='取得失敗';});
 </script></body></html>
