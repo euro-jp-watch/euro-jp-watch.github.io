@@ -18,6 +18,9 @@ COMPETITIONS = {
     "SA": "セリエA",
     "FL1": "リーグ・アン",
     "CL": "チャンピオンズリーグ",
+    "DED": "エールディヴィジ",
+    "PPL": "プリメイラ・リーガ",
+    "ELC": "チャンピオンシップ",
 }
 BIG6_KEYWORDS = ["arsenal", "chelsea", "liverpool",
                  "manchester city", "manchester united", "tottenham"]
