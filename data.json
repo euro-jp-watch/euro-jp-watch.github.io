@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12 00:54",
- "period": "12/12〜12/20",
+ "updated": "2026-12-12 00:58",
+ "period": "12/12〜12/26",
  "games": [
   {
    "date": "12/13(日) 0:00",
@@ -347,6 +347,78 @@
    "derby": false,
    "likely": 0.7,
    "league": "ブンデスリーガ",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "date": "12/22(火) 5:00",
+   "start": 29.0,
+   "home": "チェルシー",
+   "away": "アストン・ヴィラ",
+   "players": "鈴木彩艶",
+   "derby": false,
+   "likely": 0.7,
+   "league": "プレミア",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "date": "12/26(土) 21:30",
+   "start": 21.5,
+   "home": "アストン・ヴィラ",
+   "away": "リーズ",
+   "players": "鈴木彩艶・田中碧",
+   "derby": true,
+   "likely": 0.7,
+   "league": "プレミア",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "date": "12/27(日) 0:00",
+   "start": 24.0,
+   "home": "Fulham FC",
+   "away": "ブライトン",
+   "players": "三笘薫",
+   "derby": false,
+   "likely": 0.7,
+   "league": "プレミア",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "date": "12/27(日) 0:00",
+   "start": 24.0,
+   "home": "トッテナム",
+   "away": "ボーンマス",
+   "players": "",
+   "derby": false,
+   "likely": 0.7,
+   "league": "プレミア",
+   "jp": false,
+   "note": ""
+  },
+  {
+   "date": "12/27(日) 2:30",
+   "start": 26.5,
+   "home": "ハル・シティ",
+   "away": "リヴァプール",
+   "players": "守田英正・遠藤航",
+   "derby": true,
+   "likely": 0.7,
+   "league": "プレミア",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "date": "12/27(日) 5:00",
+   "start": 29.0,
+   "home": "ニューカッスル",
+   "away": "マンチェスター・シティ",
+   "players": "前田大然",
+   "derby": false,
+   "likely": 0.7,
+   "league": "プレミア",
    "jp": true,
    "note": "出場は未確定。直近の出場状況は公式情報を確認。"
   }
