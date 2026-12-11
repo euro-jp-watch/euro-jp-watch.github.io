@@ -54,30 +54,13 @@ a{color:#7dd7ff}code{background:#0a0f22;padding:2px 6px;border-radius:6px}
 「観る価値」は100点満点で、開始・終了時刻が就寝目安に収まるか（40点）、日本人選手同士の対決かどうか（25点）、直近の出場状況から見た出場期待（35点）で計算する。<br>
 「日本語解説」タグは、U-NEXTサッカーパックで日本語実況・解説が確認できた試合に付く。配信先は2026-27シーズンの日本国内の放映権に基づく目安で、プレミアリーグとラ・リーガはU-NEXT、ブンデスリーガ・セリエA・リーグ・アン・カラバオカップはDAZN、チャンピオンズリーグ・ヨーロッパリーグ・カンファレンスリーグはWOWOW。ブンデスリーガはABEMAで一部試合の無料配信もある。
 </p>
-<p class="note">対象は2026年12月12日（土）〜16日（水）の試合。チャンピオンズリーグは年内の日程を終えており、次節は2027年1月19日・20日。ヨーロッパリーグも次節は2027年1月22日。日程・出場状況は2026年12月11日時点の公開情報に基づく。出場は確定ではないため、観戦前に各リーグ・配信サービスの公式情報を確認してほしい。</p>
+<p class="note">試合日程は毎日自動更新される（最終更新：<span id="updated">読み込み中</span>）。出場は確定ではないため、観戦前に各リーグ・配信サービスの公式情報を確認してほしい。</p>
 </div>
 </div>
 <script>
 const BIG6=["アーセナル","チェルシー","リヴァプール","マンチェスター・シティ","マンチェスター・ユナイテッド","トッテナム"];
 const STREAM={"プレミア":"U-NEXT","ラ・リーガ":"U-NEXT / DAZN","ブンデスリーガ":"DAZN","セリエA":"DAZN","リーグ・アン":"DAZN","チャンピオンズリーグ":"WOWOW","ヨーロッパリーグ":"WOWOW","カンファレンスリーグ":"WOWOW","カップ戦":"DAZN"};
-const games=[
- {date:"12/13(日) 0:00",start:24,home:"リヴァプール",away:"リーズ",players:"遠藤航 / 田中碧",derby:true,likely:.55,jpcom:true,note:"日本人対決。ただし遠藤は直近ベンチ外が続く。田中は出場機会あり。"},
- {date:"12/13(日) 0:00",start:24,home:"イプスウィッチ",away:"ニューカッスル",players:"前田大然",derby:false,likely:.55,jpcom:true,note:"前田は途中出場が中心。0時開始は観やすい。"},
- {date:"12/13(日) 23:00",start:23,home:"ブライトン",away:"エヴァートン",players:"三笘薫",derby:false,likely:.15,note:"三笘は12/11もベンチ外・怪我。時刻は最高だが出場期待は低い。"},
- {date:"12/14(月) 1:30",start:25.5,home:"コヴェントリー",away:"アストン・ヴィラ",players:"坂元達裕 / 鈴木彩艶",derby:true,likely:.95,note:"2人とも直近フル出場。内容は今週末いちばん濃いが、終了は3時半ごろ。"},
- {date:"12/14(月) 4:00",start:28,home:"クリスタル・パレス",away:"マンチェスター・ユナイテッド",players:"鎌田大地・冨安健洋",derby:false,likely:.75,jpcom:true,note:"鎌田は出場継続、冨安は12/11に復帰出場。ただし4時開始。"},
- {date:"12/15(火) 5:00",start:29,home:"ハル・シティ",away:"トッテナム",players:"守田英正",derby:false,likely:.25,note:"守田は直近ベンチ外・怪我。5時開始で現実的には見逃し配信向き。"},
- {date:"12/13(日) 2:30",start:26.5,home:"マンチェスター・シティ",away:"チェルシー",players:"日本人選手なし",derby:false,likely:.6,jp:false,jpcom:true,note:"ビッグ6同士の対戦。ただし2:30開始で就寝後。"},
- {date:"12/13(日) 23:00",start:23,home:"アーセナル",away:"ボーンマス",players:"日本人選手なし",derby:false,likely:.5,jp:false,note:"23時開始で観やすい時間帯。"},
- {date:"12/12(土) 4:30",start:28.5,home:"ハンブルガーSV",away:"シャルケ",players:"田中聡",derby:false,likely:.6,league:"ブンデスリーガ",note:"就寝後開始。"},
- {date:"12/13(日) 23:30",start:23.5,home:"マインツ",away:"フライブルク",players:"佐野海舟 / 鈴木唯人・山本理仁・後藤啓介",derby:true,likely:.85,league:"ブンデスリーガ",note:"日本人4人が絡む。終了は1:30ごろ。"},
- {date:"12/14(月) 1:30",start:25.5,home:"ホッフェンハイム",away:"バイエルン",players:"伊藤洋輝",derby:false,likely:.6,league:"ブンデスリーガ",note:"終了は3:30ごろ。"},
- {date:"12/14(月) 2:30",start:26.5,home:"レアル・ソシエダ",away:"ヘタフェ",players:"久保建英",derby:false,likely:.85,league:"ラ・リーガ",note:"就寝後開始。"},
- {date:"12/13(日) 23:00",start:23,home:"リール",away:"ロリアン",players:"上田綺世",derby:false,likely:.8,league:"リーグ・アン",note:"23時開始で観やすい。"},
- {date:"12/14(月) 1:15",start:25.25,home:"モナコ",away:"レンヌ",players:"南野拓実",derby:false,likely:.7,league:"リーグ・アン",note:"終了は3:15ごろ。"},
- {date:"12/14(月) 4:45",start:28.75,home:"ル・アーヴル",away:"ル・マン",players:"瀬古歩夢",derby:false,likely:.7,league:"リーグ・アン",note:"就寝後開始。見逃し向き。"},
- {date:"12/16(水) 4:45",start:28.75,home:"クリスタル・パレス",away:"サンダーランド",players:"鎌田大地",derby:false,likely:.7,league:"カップ戦",note:"カラバオカップ準々決勝。就寝後開始。"}
-];
+let games=[];
 let filter="watchable",league="all";
 const grid=document.getElementById("grid"),bed=document.getElementById("bed"),bedLabel=document.getElementById("bedLabel");
 function fmt(v){let h=Math.floor(v)%24,m=Math.round((v%1)*60);if(m===60){h=(h+1)%24;m=0}return h+":"+String(m).padStart(2,"0")}
@@ -112,7 +95,7 @@ function render(){
 }
 document.querySelectorAll("button[data-filter]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("button[data-filter]").forEach(x=>x.classList.remove("on"));
- b.classList.add("on");filter=b.dataset.filter;render();
+ b.classList.add("on");filter=b.dataset.filter;fetch('data.json').then(r=>r.json()).then(d=>{games=d.games;document.getElementById('updated').textContent=d.updated;render();}).catch(()=>{document.getElementById('updated').textContent='取得失敗';});
 });
 document.querySelectorAll("button[data-league]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("button[data-league]").forEach(x=>x.classList.remove("on"));
