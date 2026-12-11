@@ -15,9 +15,20 @@ button{border:1px solid var(--line);background:#0f1730;color:var(--text);border-
 .note{font-size:13px;color:var(--mut);line-height:1.7}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin:8px 5px 0 0;font-size:12px;color:var(--mut)}
 .card.late{opacity:.5}.tag.late{color:var(--warn);border-color:var(--warn)}
 a{color:#7dd7ff}code{background:#0a0f22;padding:2px 6px;border-radius:6px}
+.pr{max-width:844px;margin:16px auto}.pr ul{margin:8px 0;padding-left:20px;line-height:1.9}
+details summary{cursor:pointer;font-weight:700;font-size:18px}
+@media(max-width:640px){
+ .wrap{padding:16px 12px 32px}h1{font-size:21px}.sub{font-size:13px;line-height:1.55}
+ .panel{padding:14px;margin:12px 0;border-radius:14px}
+ button{padding:7px 11px;font-size:13px}.row{gap:7px}
+ .grid{grid-template-columns:1fr;gap:10px}
+ .card{padding:14px;border-radius:14px}.match{font-size:17px}.players{font-size:13px}
+ .score{font-size:26px;margin-top:8px}.note{font-size:12px}
+ .pr{margin:12px}.pr ul{font-size:14px}
+}
 </style></head><body><div class="wrap">
 <h1>欧州サッカー 日本人選手ウォッチ</h1>
-<p class="sub">今週、欧州5大リーグ・チャンピオンズリーグ・ヨーロッパリーグ・カンファレンスリーグ・カップ戦で日本人選手が出る試合（プレミアリーグはビッグ6の試合も含む）を、開始時刻・日本人対決・直近の出場状況から「観る価値」でスコア化して並べ替えるページ。週末だけでなくミッドウィークの試合も含む。就寝時刻の目安を動かすと、観られる試合とスコアが変わる。</p>
+<p class="sub">欧州で日本人選手が出る試合を「観る価値」でスコア化。寝る時刻を動かすと観られる試合が変わる。</p>
 
 <p class="sub" id="period">対象期間：読み込み中</p>
 <div class="panel">
@@ -44,18 +55,20 @@ a{color:#7dd7ff}code{background:#0a0f22;padding:2px 6px;border-radius:6px}
 <button data-filter="jpcom">日本語解説</button>
 <button data-filter="unext">U-NEXTで観られる</button>
 </div>
-<p class="note">リーグと条件を組み合わせて絞り込める。就寝後に開始する試合は薄く表示され、「見逃し配信向き」と区別される。</p>
+<p class="note">リーグ×条件で絞り込み可。就寝後開始の試合は薄く表示。</p>
 </div>
 
 <div id="grid" class="grid"></div>
 
 <div class="panel">
-<h2>スコアの仕組み</h2>
+<details>
+<summary>スコアの仕組み・配信先</summary>
 <p class="note">
 「観る価値」は100点満点で、開始・終了時刻が就寝目安に収まるか（40点）、日本人選手同士の対決かどうか（25点）、直近の出場状況から見た出場期待（35点）で計算する。<br>
 「日本語解説」タグは、U-NEXTサッカーパックで日本語実況・解説が確認できた試合に付く。配信先は2026-27シーズンの日本国内の放映権に基づく目安で、プレミアリーグとラ・リーガはU-NEXT、ブンデスリーガ・セリエA・リーグ・アン・カラバオカップはDAZN、チャンピオンズリーグ・ヨーロッパリーグ・カンファレンスリーグはWOWOW。ブンデスリーガはABEMAで一部試合の無料配信もある。
 </p>
 <p class="note">試合日程は毎週日曜に自動更新される（最終更新：<span id="updated">読み込み中</span>）。出場は確定ではないため、観戦前に各リーグ・配信サービスの公式情報を確認してほしい。</p>
+</details>
 </div>
 </div>
 <script>
@@ -104,7 +117,7 @@ document.querySelectorAll("button[data-league]").forEach(b=>b.onclick=()=>{
 });
 bed.oninput=render;fetch('data.json').then(r=>r.json()).then(d=>{games=d.games;document.getElementById('updated').textContent=d.updated;document.getElementById('period').textContent='対象期間：'+d.period+' の試合（最終更新 '+d.updated+'）';render();}).catch(()=>{document.getElementById('updated').textContent='取得失敗';});
 </script>
-<section class="panel" style="margin-top:16px">
+<section class="panel pr">
 <p class="note">【PR】観戦のお供に</p>
 <ul>
 <li><a href="https://px.a8.net/svt/ejp?a8mat=4BIOXK+BWOVM+4EKC+5YJRM" rel="nofollow sponsored">ABEMAプレミアム</a>（ブンデスリーガ無料配信あり）</li>
