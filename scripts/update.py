@@ -104,13 +104,15 @@ def lineup_names(payload):
         if isinstance(node, dict):
             name = node.get("player_name") or (
                 node.get("player", {}).get("name")
-                if isinstance(node.get("player"), dict) else None)
+                if isinstance(node.get("player"), dict) else None) or (
+                node.get("name") if "shirt" in node or "position" in node
+                else None)
             if name:
                 (bench if ctx == "bench" else starters).append(name.lower())
             for k, v in node.items():
                 lk = k.lower()
                 nctx = ctx
-                if any(w in lk for w in ("substitut", "bench", "reserve")):
+                if any(w in lk for w in ("substitut", "subs", "bench", "reserve")):
                     nctx = "bench"
                 elif any(w in lk for w in ("start", "lineup", "xi")):
                     nctx = "start"
@@ -135,9 +137,6 @@ def compute_likely(teams, surnames, now):
         for delta in range(1, 22):
             day = (now - timedelta(days=delta)).strftime("%Y-%m-%d")
             payload = sportapi_get(key, f"/fixtures/date/{day}")
-            if delta == 1:
-                print("DEBUG fixtures sample:",
-                      json.dumps(payload)[:1500], file=sys.stderr)
             for f in as_list(payload):
                 home, away = fixture_team_names(f)
                 fid = f.get("id") or f.get("fixture_id")
@@ -158,11 +157,6 @@ def compute_likely(teams, surnames, now):
                 continue
             try:
                 payload = sportapi_get(key, f"/fixtures/{fid}/lineups")
-                if payload.get("available") and not getattr(
-                        compute_likely, "_dbg", False):
-                    compute_likely._dbg = True
-                    print("DEBUG lineups available sample:",
-                          json.dumps(payload)[:2000], file=sys.stderr)
                 lineup_cache[fid] = lineup_names(payload)
             except Exception as e:
                 print(f"SportAPI lineups {fid} 失敗: {e}", file=sys.stderr)
