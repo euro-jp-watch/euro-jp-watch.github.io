@@ -25,6 +25,8 @@ COMPETITIONS = {
 }
 BIG6_KEYWORDS = ["arsenal", "chelsea", "liverpool",
                  "manchester city", "manchester united", "tottenham"]
+# 日本人がいなくても参考表示する注目クラブ（レアル・バルサ）
+NOTABLE = {"PL": BIG6_KEYWORDS, "PD": ["real madrid", "barcelona"]}
 WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"]
 
 
@@ -90,8 +92,9 @@ def main():
             away = m["awayTeam"]["name"]
             home_players = find_players(home, teams)
             away_players = find_players(away, teams)
-            is_big6 = code == "PL" and any(
-                k in (home + " " + away).lower() for k in BIG6_KEYWORDS)
+            is_big6 = any(
+                k in (home + " " + away).lower()
+                for k in NOTABLE.get(code, []))
             if not home_players and not away_players and not is_big6:
                 continue
             kickoff = datetime.fromisoformat(
