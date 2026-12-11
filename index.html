@@ -45,7 +45,7 @@ details summary{cursor:pointer;font-weight:700;font-size:18px}
 <button data-league="ブンデスリーガ">ブンデス</button>
 <button data-league="ラ・リーガ">ラ・リーガ</button>
 <button data-league="リーグ・アン">リーグ・アン</button>
-<button data-league="セリエA">セリエA</button>
+<button data-league="その他リーグ">その他リーグ</button>
 <button data-league="欧州カップ">CL・EL・ECL</button>
 <button data-league="カップ戦">カップ戦</button>
 </div>
@@ -76,7 +76,7 @@ details summary{cursor:pointer;font-weight:700;font-size:18px}
 </div>
 <script>
 const BIG6=["アーセナル","チェルシー","リヴァプール","マンチェスター・シティ","マンチェスター・ユナイテッド","トッテナム"];
-const STREAM={"プレミア":"U-NEXT","ラ・リーガ":"U-NEXT / DAZN","ブンデスリーガ":"DAZN","セリエA":"DAZN","リーグ・アン":"DAZN","チャンピオンズリーグ":"WOWOW","ヨーロッパリーグ":"WOWOW","カンファレンスリーグ":"WOWOW","カップ戦":"DAZN"};
+const STREAM={"プレミア":"U-NEXT","ラ・リーガ":"U-NEXT / DAZN","ブンデスリーガ":"DAZN","セリエA":"DAZN","リーグ・アン":"DAZN","チャンピオンズリーグ":"WOWOW","ヨーロッパリーグ":"WOWOW","カンファレンスリーグ":"WOWOW","カップ戦":"DAZN","エールディヴィジ":"U-NEXT","プリメイラ・リーガ":"未確認","チャンピオンシップ":"未確認"};
 let games=[];
 let filters=new Set(["watchable"]),leagues=new Set(),week="this";
 function gameDay(g){
@@ -112,8 +112,9 @@ function render(){
      if(week==="this"&&!(d>=wr.monday&&d<wr.nextMonday))return false;
      if(week==="next"&&!(d>=wr.nextMonday&&d<wr.afterNext))return false;}
    const EURO=["チャンピオンズリーグ","ヨーロッパリーグ","カンファレンスリーグ"];
+   const OTHER=["セリエA","エールディヴィジ","プリメイラ・リーガ","チャンピオンシップ"];
    if(leagues.size){const lg=g.league||"プレミア";
-     if(![...leagues].some(l=>l==="欧州カップ"?EURO.includes(lg):lg===l))return false;}
+     if(![...leagues].some(l=>l==="欧州カップ"?EURO.includes(lg):l==="その他リーグ"?OTHER.includes(lg):lg===l))return false;}
    for(const f of filters){
      if(f==="watchable"&&!(g.start+2<=+bed.value))return false;
      if(f==="derby"&&!g.derby)return false;
