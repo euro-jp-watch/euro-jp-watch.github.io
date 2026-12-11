@@ -103,4 +103,15 @@ document.querySelectorAll("button[data-league]").forEach(b=>b.onclick=()=>{
  b.classList.add("on");league=b.dataset.league;render();
 });
 bed.oninput=render;fetch('data.json').then(r=>r.json()).then(d=>{games=d.games;document.getElementById('updated').textContent=d.updated;document.getElementById('period').textContent='対象期間：'+d.period+' の試合（最終更新 '+d.updated+'）';render();}).catch(()=>{document.getElementById('updated').textContent='取得失敗';});
-</script></body></html>
+</script>
+<section class="panel" style="margin-top:16px">
+<p class="note">【PR】観戦のお供に</p>
+<ul>
+<li><a href="https://px.a8.net/svt/ejp?a8mat=4BIOXK+BWOVM+4EKC+5YJRM" rel="nofollow sponsored">ABEMAプレミアム</a>（ブンデスリーガ無料配信あり）</li>
+<li><a href="https://px.a8.net/svt/ejp?a8mat=4BIOXK+APTO2+3JTE+HV7V6" rel="nofollow sponsored">MillenVPN</a>（海外からの視聴・セキュリティに）</li>
+<li><a href="https://px.a8.net/svt/ejp?a8mat=4BIOXK+EAFAQ+5RAS+BW0YB&a8ejpredirect=https%3A%2F%2Fwww.admiral-gb.com%2F" rel="nofollow sponsored">Admiral公式通販</a>（サッカーウェア）</li>
+<li><a href="https://px.a8.net/svt/ejp?a8mat=4BIOXK+RZE7M+4ABU+61JSI" rel="nofollow sponsored">スーパースポーツゼビオ</a>（スポーツ用品）</li>
+</ul>
+</section>
+<p class="note" style="text-align:center">Football data provided by the Football-Data.org API</p>
+</body></html>
