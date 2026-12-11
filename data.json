@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 02:38",
+ "updated": "2026-12-12 02:41",
  "period": "12/12〜12/26",
  "games": [
   {
@@ -10,7 +10,7 @@
    "away": "ヴェネツィア",
    "players": "菅原由勢",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.3,
    "league": "セリエA",
    "jp": true,
    "note": ""
@@ -36,7 +36,7 @@
    "away": "リーズ",
    "players": "遠藤航・田中碧",
    "derby": true,
-   "likely": 0.05,
+   "likely": 0.8,
    "league": "プレミア",
    "jp": true,
    "note": ""
@@ -62,7 +62,7 @@
    "away": "フランクフルト",
    "players": "堂安律",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.5,
    "league": "ブンデスリーガ",
    "jp": true,
    "note": ""
@@ -88,7 +88,7 @@
    "away": "ル・マン",
    "players": "瀬古歩夢",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.95,
    "league": "リーグ・アン",
    "jp": true,
    "note": ""
@@ -101,7 +101,7 @@
    "away": "テルスター",
    "players": "佐野航大",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.6,
    "league": "エールディヴィジ",
    "jp": true,
    "note": ""
@@ -114,7 +114,7 @@
    "away": "フェイエノールト",
    "players": "渡辺剛",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.44,
    "league": "エールディヴィジ",
    "jp": true,
    "note": ""
@@ -153,7 +153,7 @@
    "away": "リール",
    "players": "上田綺世",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.4,
    "league": "リーグ・アン",
    "jp": true,
    "note": ""
@@ -166,7 +166,7 @@
    "away": "フライブルク",
    "players": "佐野海舟・鈴木唯人・山本理仁・後藤啓介",
    "derby": true,
-   "likely": 0.05,
+   "likely": 0.95,
    "league": "ブンデスリーガ",
    "jp": true,
    "note": ""
@@ -179,7 +179,7 @@
    "away": "NEC",
    "players": "毎熊晟矢・市原吏音・小川航基",
    "derby": true,
-   "likely": 0.05,
+   "likely": 0.32,
    "league": "エールディヴィジ",
    "jp": true,
    "note": ""
@@ -192,7 +192,7 @@
    "away": "モナコ",
    "players": "南野拓実",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.86,
    "league": "リーグ・アン",
    "jp": true,
    "note": ""
@@ -205,7 +205,7 @@
    "away": "アストン・ヴィラ",
    "players": "坂元達裕・鈴木彩艶",
    "derby": true,
-   "likely": 0.05,
+   "likely": 0.95,
    "league": "プレミア",
    "jp": true,
    "note": ""
@@ -218,7 +218,7 @@
    "away": "バイエルン",
    "players": "町田浩樹・伊藤洋輝",
    "derby": true,
-   "likely": 0.05,
+   "likely": 0.95,
    "league": "ブンデスリーガ",
    "jp": true,
    "note": ""
@@ -231,7 +231,7 @@
    "away": "ヘタフェ",
    "players": "久保建英",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.52,
    "league": "ラ・リーガ",
    "jp": true,
    "note": ""
@@ -244,7 +244,7 @@
    "away": "マンチェスター・ユナイテッド",
    "players": "鎌田大地・冨安健洋",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.86,
    "league": "プレミア",
    "jp": true,
    "note": ""
@@ -270,7 +270,7 @@
    "away": "マルセイユ",
    "players": "中村敬斗",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.52,
    "league": "リーグ・アン",
    "jp": true,
    "note": ""
@@ -322,7 +322,7 @@
    "away": "ブレーメン",
    "players": "伊藤洋輝",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.72,
    "league": "ブンデスリーガ",
    "jp": true,
    "note": ""
@@ -348,7 +348,7 @@
    "away": "フランクフルト",
    "players": "堂安律",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.5,
    "league": "ブンデスリーガ",
    "jp": true,
    "note": ""
@@ -361,7 +361,7 @@
    "away": "ケルン",
    "players": "佐野海舟",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.95,
    "league": "ブンデスリーガ",
    "jp": true,
    "note": ""
@@ -374,7 +374,7 @@
    "away": "フラム",
    "players": "田中碧",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.8,
    "league": "プレミア",
    "jp": true,
    "note": ""
@@ -400,7 +400,7 @@
    "away": "コヴェントリー",
    "players": "坂元達裕",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.95,
    "league": "プレミア",
    "jp": true,
    "note": ""
@@ -426,7 +426,7 @@
    "away": "AZ",
    "players": "毎熊晟矢・市原吏音",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.32,
    "league": "エールディヴィジ",
    "jp": true,
    "note": ""
@@ -452,7 +452,7 @@
    "away": "スパルタ・ロッテルダム",
    "players": "三戸舜介",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.95,
    "league": "エールディヴィジ",
    "jp": true,
    "note": ""
@@ -465,7 +465,7 @@
    "away": "レアル・ソシエダ",
    "players": "久保建英",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.52,
    "league": "ラ・リーガ",
    "jp": true,
    "note": ""
@@ -478,7 +478,7 @@
    "away": "カーザ・ピア",
    "players": "福井太智",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.67,
    "league": "プリメイラ・リーガ",
    "jp": true,
    "note": ""
@@ -504,7 +504,7 @@
    "away": "トゥウェンテ",
    "players": "渡辺剛",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.44,
    "league": "エールディヴィジ",
    "jp": true,
    "note": ""
@@ -530,7 +530,7 @@
    "away": "クリスタル・パレス",
    "players": "鎌田大地・冨安健洋",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.86,
    "league": "プレミア",
    "jp": true,
    "note": ""
@@ -543,7 +543,7 @@
    "away": "カリアリ",
    "players": "菅原由勢",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.3,
    "league": "セリエA",
    "jp": true,
    "note": ""
@@ -556,7 +556,7 @@
    "away": "シュトゥットガルト",
    "players": "鈴木唯人・山本理仁・後藤啓介",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.95,
    "league": "ブンデスリーガ",
    "jp": true,
    "note": ""
@@ -595,7 +595,7 @@
    "away": "ホッフェンハイム",
    "players": "町田浩樹",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.95,
    "league": "ブンデスリーガ",
    "jp": true,
    "note": ""
@@ -608,7 +608,7 @@
    "away": "ボルシアMG",
    "players": "田中聡",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.15,
    "league": "ブンデスリーガ",
    "jp": true,
    "note": ""
@@ -621,7 +621,7 @@
    "away": "PECズウォレ",
    "players": "佐野航大",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.6,
    "league": "エールディヴィジ",
    "jp": true,
    "note": ""
@@ -647,7 +647,7 @@
    "away": "アストン・ヴィラ",
    "players": "鈴木彩艶",
    "derby": false,
-   "likely": 0.05,
+   "likely": 0.95,
    "league": "プレミア",
    "jp": true,
    "note": ""
@@ -660,7 +660,7 @@
    "away": "リーズ",
    "players": "鈴木彩艶・田中碧",
    "derby": true,
-   "likely": 0.05,
+   "likely": 0.95,
    "league": "プレミア",
    "jp": true,
    "note": ""
