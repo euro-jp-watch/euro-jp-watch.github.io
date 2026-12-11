@@ -34,7 +34,7 @@ def load_players():
     with open(os.path.join(os.path.dirname(__file__), "..", "players.json"),
               encoding="utf-8") as f:
         data = json.load(f)
-    return data["teams"], data.get("team_names_ja", {})
+    return data["teams"], data.get("team_names_ja", {}), data.get("surnames", {})
 
 
 def keyword_match(keyword, name):
@@ -67,16 +67,130 @@ def fetch_matches(token, code, date_from, date_to):
         return json.load(res).get("matches", [])
 
 
+def sportapi_get(key, path):
+    req = urllib.request.Request(
+        f"https://sportapi.ai/api{path}", headers={"X-Api-Key": key})
+    with urllib.request.urlopen(req, timeout=30) as res:
+        return json.load(res)
+
+
+def as_list(payload, *keys):
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        for k in keys + ("data", "fixtures", "results", "items"):
+            if isinstance(payload.get(k), list):
+                return payload[k]
+    return []
+
+
+def fixture_team_names(f):
+    def name_of(v):
+        if isinstance(v, dict):
+            return v.get("name") or v.get("team_name") or ""
+        return v or ""
+    home = name_of(f.get("home_team") or f.get("homeTeam") or
+                   (f.get("teams") or {}).get("home"))
+    away = name_of(f.get("away_team") or f.get("awayTeam") or
+                   (f.get("teams") or {}).get("away"))
+    return home, away
+
+
+def lineup_names(payload):
+    """(先発名リスト, 控え名リスト) を構造に依存しすぎず抽出する。"""
+    starters, bench = [], []
+
+    def walk(node, ctx):
+        if isinstance(node, dict):
+            name = node.get("player_name") or (
+                node.get("player", {}).get("name")
+                if isinstance(node.get("player"), dict) else None)
+            if name:
+                (bench if ctx == "bench" else starters).append(name.lower())
+            for k, v in node.items():
+                lk = k.lower()
+                nctx = ctx
+                if any(w in lk for w in ("substitut", "bench", "reserve")):
+                    nctx = "bench"
+                elif any(w in lk for w in ("start", "lineup", "xi")):
+                    nctx = "start"
+                walk(v, nctx)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v, ctx)
+
+    walk(payload, "start")
+    return starters, bench
+
+
+def compute_likely(teams, surnames, now):
+    """SportAPIの直近21日間のラインナップから選手ごとの出場期待値を計算する。
+    戻り値: {選手名(日本語): 0.05〜0.95}。失敗時は空dict。"""
+    key = os.environ.get("SPORTAPI_KEY")
+    if not key:
+        return {}
+    # 対象チームの直近試合を日付別に集める
+    team_fixtures = {}  # keyword -> [fixture_id,...] 新しい順
+    try:
+        for delta in range(1, 22):
+            day = (now - timedelta(days=delta)).strftime("%Y-%m-%d")
+            payload = sportapi_get(key, f"/fixtures/date/{day}")
+            for f in as_list(payload):
+                home, away = fixture_team_names(f)
+                fid = f.get("id") or f.get("fixture_id")
+                if not fid:
+                    continue
+                for keyword in teams:
+                    if (keyword_match(keyword, home.lower()) or
+                            keyword_match(keyword, away.lower())):
+                        team_fixtures.setdefault(keyword, []).append(fid)
+    except Exception as e:
+        print(f"SportAPI fixtures取得失敗: {e}", file=sys.stderr)
+        return {}
+    # 試合ごとにラインナップを取得（重複排除）
+    lineup_cache = {}
+    for keyword, fids in team_fixtures.items():
+        for fid in fids[:5]:
+            if fid in lineup_cache:
+                continue
+            try:
+                lineup_cache[fid] = lineup_names(
+                    sportapi_get(key, f"/fixtures/{fid}/lineups"))
+            except Exception as e:
+                print(f"SportAPI lineups {fid} 失敗: {e}", file=sys.stderr)
+                lineup_cache[fid] = ([], [])
+    result = {}
+    for keyword, players in teams.items():
+        fids = team_fixtures.get(keyword, [])[:5]
+        if not fids:
+            continue
+        for player in players:
+            surname = surnames.get(player)
+            if not surname:
+                continue
+            score = 0.0
+            for fid in fids:
+                starters, bench = lineup_cache.get(fid, ([], []))
+                if any(surname in n for n in starters):
+                    score += 1.0
+                elif any(surname in n for n in bench):
+                    score += 0.3
+            result[player] = round(min(0.95, max(0.05, score / len(fids))), 2)
+    print(f"出場期待値: {result}", file=sys.stderr)
+    return result
+
+
 def main():
     token = os.environ.get("FOOTBALL_DATA_TOKEN")
     if not token:
         print("FOOTBALL_DATA_TOKEN が未設定", file=sys.stderr)
         return 1
-    teams, names_ja = load_players()
+    teams, names_ja, surnames = load_players()
     now = datetime.now(JST)
     date_from = now.strftime("%Y-%m-%d")
     date_to = (now + timedelta(days=14)).strftime("%Y-%m-%d")
 
+    likely_map = compute_likely(teams, surnames, now)
     games = []
     for code, league in COMPETITIONS.items():
         time.sleep(7)  # 無料枠のレート制限（10回/分）対策
@@ -114,7 +228,7 @@ def main():
                 "away": ja_name(away, names_ja),
                 "players": "・".join(players),
                 "derby": bool(home_players and away_players),
-                "likely": 0.7,
+                "likely": max([likely_map.get(p, 0.7) for p in players], default=0.7),
                 "league": league,
                 "jp": bool(players),
                 "note": "",
