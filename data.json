@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 02:00",
+ "updated": "2026-12-12 02:13",
  "period": "12/12〜12/26",
  "games": [
   {
@@ -66,6 +66,19 @@
    "league": "ブンデスリーガ",
    "jp": true,
    "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-12",
+   "date": "12/13(日) 2:30",
+   "start": 26.5,
+   "home": "Málaga CF",
+   "away": "バルセロナ",
+   "players": "",
+   "derby": false,
+   "likely": 0.7,
+   "league": "ラ・リーガ",
+   "jp": false,
+   "note": ""
   },
   {
    "day": "2026-12-12",
@@ -263,6 +276,19 @@
    "note": "出場は未確定。直近の出場状況は公式情報を確認。"
   },
   {
+   "day": "2026-12-13",
+   "date": "12/14(月) 5:00",
+   "start": 29.0,
+   "home": "レアル・マドリード",
+   "away": "CA Osasuna",
+   "players": "",
+   "derby": false,
+   "likely": 0.7,
+   "league": "ラ・リーガ",
+   "jp": false,
+   "note": ""
+  },
+  {
    "day": "2026-12-14",
    "date": "12/15(火) 5:00",
    "start": 29.0,
@@ -274,6 +300,19 @@
    "league": "プレミア",
    "jp": true,
    "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-14",
+   "date": "12/15(火) 5:00",
+   "start": 29.0,
+   "home": "バルセロナ",
+   "away": "RC Celta de Vigo",
+   "players": "",
+   "derby": false,
+   "likely": 0.7,
+   "league": "ラ・リーガ",
+   "jp": false,
+   "note": ""
   },
   {
    "day": "2026-12-18",
@@ -368,6 +407,19 @@
   },
   {
    "day": "2026-12-19",
+   "date": "12/20(日) 0:15",
+   "start": 24.25,
+   "home": "Valencia CF",
+   "away": "バルセロナ",
+   "players": "",
+   "derby": false,
+   "likely": 0.7,
+   "league": "ラ・リーガ",
+   "jp": false,
+   "note": ""
+  },
+  {
+   "day": "2026-12-19",
    "date": "12/20(日) 0:30",
    "start": 24.5,
    "home": "SBV Excelsior",
@@ -409,7 +461,7 @@
    "day": "2026-12-19",
    "date": "12/20(日) 5:00",
    "start": 29.0,
-   "home": "FC Barcelona",
+   "home": "バルセロナ",
    "away": "レアル・ソシエダ",
    "players": "久保建英",
    "derby": false,
@@ -573,6 +625,19 @@
    "league": "エールディヴィジ",
    "jp": true,
    "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-20",
+   "date": "12/21(月) 5:00",
+   "start": 29.0,
+   "home": "RC Deportivo La Coruña",
+   "away": "レアル・マドリード",
+   "players": "",
+   "derby": false,
+   "likely": 0.7,
+   "league": "ラ・リーガ",
+   "jp": false,
+   "note": ""
   },
   {
    "day": "2026-12-21",
