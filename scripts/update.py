@@ -158,9 +158,11 @@ def compute_likely(teams, surnames, now):
                 continue
             try:
                 payload = sportapi_get(key, f"/fixtures/{fid}/lineups")
-                if not lineup_cache:
-                    print("DEBUG lineups sample:",
-                          json.dumps(payload)[:1500], file=sys.stderr)
+                if payload.get("available") and not getattr(
+                        compute_likely, "_dbg", False):
+                    compute_likely._dbg = True
+                    print("DEBUG lineups available sample:",
+                          json.dumps(payload)[:2000], file=sys.stderr)
                 lineup_cache[fid] = lineup_names(payload)
             except Exception as e:
                 print(f"SportAPI lineups {fid} 失敗: {e}", file=sys.stderr)
@@ -182,6 +184,9 @@ def compute_likely(teams, surnames, now):
                 elif any(surname in n for n in bench):
                     score += 0.3
             result[player] = round(min(0.95, max(0.05, score / len(fids))), 2)
+    avail = sum(1 for v in lineup_cache.values() if v[0])
+    print(f"DEBUG lineups available: {avail}/{len(lineup_cache)}",
+          file=sys.stderr)
     print(f"出場期待値: {result}", file=sys.stderr)
     return result
 
