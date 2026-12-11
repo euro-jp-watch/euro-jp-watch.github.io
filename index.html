@@ -46,9 +46,7 @@ details summary{cursor:pointer;font-weight:700;font-size:18px}
 <button data-league="ラ・リーガ">ラ・リーガ</button>
 <button data-league="リーグ・アン">リーグ・アン</button>
 <button data-league="セリエA">セリエA</button>
-<button data-league="チャンピオンズリーグ">CL</button>
-<button data-league="ヨーロッパリーグ">EL</button>
-<button data-league="カンファレンスリーグ">ECL</button>
+<button data-league="欧州カップ">CL・EL・ECL</button>
 <button data-league="カップ戦">カップ戦</button>
 </div>
 <div class="row" id="filterRow">
@@ -113,7 +111,9 @@ function render(){
    if(week!=="all"){const d=gameDay(g);if(!d)return false;
      if(week==="this"&&!(d>=wr.monday&&d<wr.nextMonday))return false;
      if(week==="next"&&!(d>=wr.nextMonday&&d<wr.afterNext))return false;}
-   if(league!=="all"&&(g.league||"プレミア")!==league)return false;
+   const EURO=["チャンピオンズリーグ","ヨーロッパリーグ","カンファレンスリーグ"];
+   if(league==="欧州カップ"){if(!EURO.includes(g.league))return false;}
+   else if(league!=="all"&&(g.league||"プレミア")!==league)return false;
    if(filter==="watchable")return g.start+2<=+bed.value;
    if(filter==="derby")return g.derby;
    if(filter==="big6")return g.big6;
