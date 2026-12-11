@@ -20,6 +20,7 @@ jobs:
       - name: Fetch matches and rebuild data.json
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          SPORTAPI_KEY: ${{ secrets.SPORTAPI_KEY }}
         run: python scripts/update.py
       - name: Commit if changed
         run: |
