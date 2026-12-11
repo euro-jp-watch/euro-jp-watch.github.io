@@ -135,6 +135,9 @@ def compute_likely(teams, surnames, now):
         for delta in range(1, 22):
             day = (now - timedelta(days=delta)).strftime("%Y-%m-%d")
             payload = sportapi_get(key, f"/fixtures/date/{day}")
+            if delta == 1:
+                print("DEBUG fixtures sample:",
+                      json.dumps(payload)[:1500], file=sys.stderr)
             for f in as_list(payload):
                 home, away = fixture_team_names(f)
                 fid = f.get("id") or f.get("fixture_id")
@@ -154,8 +157,11 @@ def compute_likely(teams, surnames, now):
             if fid in lineup_cache:
                 continue
             try:
-                lineup_cache[fid] = lineup_names(
-                    sportapi_get(key, f"/fixtures/{fid}/lineups"))
+                payload = sportapi_get(key, f"/fixtures/{fid}/lineups")
+                if not lineup_cache:
+                    print("DEBUG lineups sample:",
+                          json.dumps(payload)[:1500], file=sys.stderr)
+                lineup_cache[fid] = lineup_names(payload)
             except Exception as e:
                 print(f"SportAPI lineups {fid} 失敗: {e}", file=sys.stderr)
                 lineup_cache[fid] = ([], [])
