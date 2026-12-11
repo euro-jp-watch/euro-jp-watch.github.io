@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 01:51",
+ "updated": "2026-12-12 01:55",
  "period": "12/12〜12/26",
  "games": [
   {
@@ -82,6 +82,32 @@
   },
   {
    "day": "2026-12-13",
+   "date": "12/13(日) 20:15",
+   "start": 20.25,
+   "home": "PSV",
+   "away": "Telstar 1963",
+   "players": "佐野航大",
+   "derby": false,
+   "likely": 0.7,
+   "league": "エールディヴィジ",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-13",
+   "date": "12/13(日) 22:30",
+   "start": 22.5,
+   "home": "FC Groningen",
+   "away": "フェイエノールト",
+   "players": "渡辺剛",
+   "derby": false,
+   "likely": 0.7,
+   "league": "エールディヴィジ",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-13",
    "date": "12/13(日) 23:00",
    "start": 23.0,
    "home": "ブライトン",
@@ -129,6 +155,19 @@
    "derby": true,
    "likely": 0.7,
    "league": "ブンデスリーガ",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-13",
+   "date": "12/14(月) 0:45",
+   "start": 24.75,
+   "home": "AZ",
+   "away": "NEC",
+   "players": "小川航基",
+   "derby": false,
+   "likely": 0.7,
+   "league": "エールディヴィジ",
    "jp": true,
    "note": "出場は未確定。直近の出場状況は公式情報を確認。"
   },
@@ -194,6 +233,19 @@
    "derby": false,
    "likely": 0.7,
    "league": "プレミア",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-13",
+   "date": "12/14(月) 4:00",
+   "start": 28.0,
+   "home": "アヤックス",
+   "away": "SC Cambuur-Leeuwarden",
+   "players": "板倉滉",
+   "derby": false,
+   "likely": 0.7,
+   "league": "エールディヴィジ",
    "jp": true,
    "note": "出場は未確定。直近の出場状況は公式情報を確認。"
   },
@@ -329,6 +381,19 @@
   },
   {
    "day": "2026-12-19",
+   "date": "12/20(日) 2:45",
+   "start": 26.75,
+   "home": "Fortuna Sittard",
+   "away": "スパルタ・ロッテルダム",
+   "players": "三戸舜介",
+   "derby": false,
+   "likely": 0.7,
+   "league": "エールディヴィジ",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-19",
    "date": "12/20(日) 5:00",
    "start": 29.0,
    "home": "FC Barcelona",
@@ -337,6 +402,45 @@
    "derby": false,
    "likely": 0.7,
    "league": "ラ・リーガ",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-19",
+   "date": "12/20(日) 5:30",
+   "start": 29.5,
+   "home": "アロウカ",
+   "away": "Casa Pia AC",
+   "players": "福井太智",
+   "derby": false,
+   "likely": 0.7,
+   "league": "プリメイラ・リーガ",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-20",
+   "date": "12/20(日) 20:15",
+   "start": 20.25,
+   "home": "NEC",
+   "away": "ADO Den Haag",
+   "players": "小川航基",
+   "derby": false,
+   "likely": 0.7,
+   "league": "エールディヴィジ",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-20",
+   "date": "12/20(日) 22:30",
+   "start": 22.5,
+   "home": "フェイエノールト",
+   "away": "FC Twente '65",
+   "players": "渡辺剛",
+   "derby": false,
+   "likely": 0.7,
+   "league": "エールディヴィジ",
    "jp": true,
    "note": "出場は未確定。直近の出場状況は公式情報を確認。"
   },
@@ -394,6 +498,19 @@
   },
   {
    "day": "2026-12-20",
+   "date": "12/21(月) 0:45",
+   "start": 24.75,
+   "home": "Go Ahead Eagles",
+   "away": "アヤックス",
+   "players": "板倉滉",
+   "derby": false,
+   "likely": 0.7,
+   "league": "エールディヴィジ",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-20",
    "date": "12/21(月) 1:30",
    "start": 25.5,
    "home": "アーセナル",
@@ -428,6 +545,19 @@
    "derby": false,
    "likely": 0.7,
    "league": "ブンデスリーガ",
+   "jp": true,
+   "note": "出場は未確定。直近の出場状況は公式情報を確認。"
+  },
+  {
+   "day": "2026-12-20",
+   "date": "12/21(月) 4:00",
+   "start": 28.0,
+   "home": "PSV",
+   "away": "PEC Zwolle",
+   "players": "佐野航大",
+   "derby": false,
+   "likely": 0.7,
+   "league": "エールディヴィジ",
    "jp": true,
    "note": "出場は未確定。直近の出場状況は公式情報を確認。"
   },
