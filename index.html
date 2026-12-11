@@ -153,7 +153,7 @@ document.querySelectorAll("button[data-league]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("button[data-league]").forEach(x=>x.classList.toggle("on",x.dataset.league==="all"?leagues.size===0:leagues.has(x.dataset.league)));
  render();
 });
-bed.oninput=render;fetch('data.json').then(r=>r.json()).then(d=>{games=d.games;document.getElementById('updated').textContent=d.updated;document.getElementById('period').textContent='対象期間：'+d.period+' の試合（最終更新 '+d.updated+'）';render();}).catch(()=>{document.getElementById('updated').textContent='取得失敗';});
+bed.oninput=render;fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{games=d.games;document.getElementById('updated').textContent=d.updated;document.getElementById('period').textContent='対象期間：'+d.period+' の試合（最終更新 '+d.updated+'）';render();}).catch(()=>{document.getElementById('updated').textContent='取得失敗';});
 </script>
 <section class="panel pr">
 <p class="note">【PR】観戦のお供に</p>
