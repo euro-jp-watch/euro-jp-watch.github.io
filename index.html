@@ -95,7 +95,7 @@ function render(){
 }
 document.querySelectorAll("button[data-filter]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("button[data-filter]").forEach(x=>x.classList.remove("on"));
- b.classList.add("on");filter=b.dataset.filter;fetch('data.json').then(r=>r.json()).then(d=>{games=d.games;document.getElementById('updated').textContent=d.updated;render();}).catch(()=>{document.getElementById('updated').textContent='取得失敗';});
+ b.classList.add("on");filter=b.dataset.filter;fetch('data.json').then(r=>r.json()).then(d=>{games=d.games;document.getElementById('updated').textContent=d.updated;document.getElementById('period').textContent='対象期間：'+d.period+' の試合（最終更新 '+d.updated+'）';render();}).catch(()=>{document.getElementById('updated').textContent='取得失敗';});
 });
 document.querySelectorAll("button[data-league]").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("button[data-league]").forEach(x=>x.classList.remove("on"));
