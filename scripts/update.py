@@ -4,6 +4,7 @@
 環境変数 FOOTBALL_DATA_TOKEN にAPIトークンを設定すること。
 """
 import json
+import re
 import os
 import sys
 import time
@@ -34,10 +35,16 @@ def load_players():
     return data["teams"], data.get("team_names_ja", {})
 
 
+def keyword_match(keyword, name):
+    if len(keyword) <= 3:
+        return re.search(r"\b" + re.escape(keyword) + r"\b", name) is not None
+    return keyword in name
+
+
 def find_players(team_name, teams):
     name = team_name.lower()
     for keyword, players in teams.items():
-        if keyword in name:
+        if keyword_match(keyword, name):
             return players
     return []
 
@@ -45,7 +52,7 @@ def find_players(team_name, teams):
 def ja_name(team_name, names_ja):
     name = team_name.lower()
     for keyword, ja in names_ja.items():
-        if keyword in name:
+        if keyword_match(keyword, name):
             return ja
     return team_name
 
