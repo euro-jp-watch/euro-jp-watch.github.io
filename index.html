@@ -53,7 +53,6 @@ details summary{cursor:pointer;font-weight:700;font-size:18px}
 <button data-filter="all">全部</button>
 <button data-filter="watchable" class="on">寝る前に終わる</button>
 <button data-filter="derby">日本人対決</button>
-<button data-filter="big6">ビッグ6</button>
 <button data-filter="likely">出場期待が高め</button>
 <button data-filter="jpcom">日本語解説</button>
 <button data-filter="unext">U-NEXTで観られる</button>
@@ -118,7 +117,6 @@ function render(){
    for(const f of filters){
      if(f==="watchable"&&!(g.start+2<=+bed.value))return false;
      if(f==="derby"&&!g.derby)return false;
-     if(f==="big6"&&!g.big6)return false;
      if(f==="likely"&&!(g.likely>=.7))return false;
      if(f==="jpcom"&&!g.jpcom)return false;
      if(f==="unext"&&!(g.stream||STREAM[g.league||"プレミア"]||"").includes("U-NEXT"))return false;
