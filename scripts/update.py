@@ -91,7 +91,9 @@ def main():
             if start < 12:
                 start += 24
             players = home_players + away_players
+            view_day = kickoff.date() - timedelta(days=1) if kickoff.hour < 12 else kickoff.date()
             games.append({
+                "day": view_day.isoformat(),
                 "date": f"{kickoff.month}/{kickoff.day}({WEEKDAYS[kickoff.weekday()]}) "
                         f"{kickoff.hour}:{kickoff.minute:02d}",
                 "start": round(start, 2),
