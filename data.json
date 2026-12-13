@@ -1,98 +1,7 @@
 {
- "updated": "2026-12-12 03:00",
- "period": "12/12〜12/26",
+ "updated": "2026-12-13 22:00",
+ "period": "12/13〜12/27",
  "games": [
-  {
-   "day": "2026-12-12",
-   "date": "12/12(土) 23:00",
-   "start": 23.0,
-   "home": "カリアリ",
-   "away": "ヴェネツィア",
-   "players": "菅原由勢",
-   "derby": false,
-   "likely": 0.3,
-   "league": "セリエA",
-   "jp": true,
-   "note": ""
-  },
-  {
-   "day": "2026-12-12",
-   "date": "12/13(日) 0:00",
-   "start": 24.0,
-   "home": "イプスウィッチ",
-   "away": "ニューカッスル",
-   "players": "前田大然",
-   "derby": false,
-   "likely": 0.38,
-   "league": "プレミア",
-   "jp": true,
-   "note": ""
-  },
-  {
-   "day": "2026-12-12",
-   "date": "12/13(日) 0:00",
-   "start": 24.0,
-   "home": "リヴァプール",
-   "away": "リーズ",
-   "players": "遠藤航・田中碧",
-   "derby": true,
-   "likely": 0.8,
-   "league": "プレミア",
-   "jp": true,
-   "note": ""
-  },
-  {
-   "day": "2026-12-12",
-   "date": "12/13(日) 2:30",
-   "start": 26.5,
-   "home": "マンチェスター・シティ",
-   "away": "チェルシー",
-   "players": "",
-   "derby": false,
-   "likely": 0.7,
-   "league": "プレミア",
-   "jp": false,
-   "note": ""
-  },
-  {
-   "day": "2026-12-12",
-   "date": "12/13(日) 2:30",
-   "start": 26.5,
-   "home": "ボルシアMG",
-   "away": "フランクフルト",
-   "players": "板倉滉・町野修斗・宇野禅斗・橋岡大樹・堂安律・小杉啓太",
-   "derby": true,
-   "likely": 0.95,
-   "league": "ブンデスリーガ",
-   "jp": true,
-   "note": ""
-  },
-  {
-   "day": "2026-12-12",
-   "date": "12/13(日) 2:30",
-   "start": 26.5,
-   "home": "マラガ",
-   "away": "バルセロナ",
-   "players": "",
-   "derby": false,
-   "likely": 0.7,
-   "league": "ラ・リーガ",
-   "jp": false,
-   "note": ""
-  },
-  {
-   "day": "2026-12-12",
-   "date": "12/13(日) 4:45",
-   "start": 28.75,
-   "home": "ル・アーヴル",
-   "away": "ル・マン",
-   "players": "瀬古歩夢",
-   "derby": false,
-   "likely": 0.95,
-   "league": "リーグ・アン",
-   "jp": true,
-   "note": ""
-  },
   {
    "day": "2026-12-13",
    "date": "12/13(日) 20:15",
@@ -114,7 +23,7 @@
    "away": "バレンシア",
    "players": "佐藤龍之介",
    "derby": false,
-   "likely": 0.4,
+   "likely": 0.43,
    "league": "ラ・リーガ",
    "jp": true,
    "note": ""
@@ -127,7 +36,7 @@
    "away": "フェイエノールト",
    "players": "渡辺剛",
    "derby": false,
-   "likely": 0.44,
+   "likely": 0.3,
    "league": "エールディヴィジ",
    "jp": true,
    "note": ""
@@ -205,7 +114,7 @@
    "away": "モナコ",
    "players": "南野拓実",
    "derby": false,
-   "likely": 0.86,
+   "likely": 0.82,
    "league": "リーグ・アン",
    "jp": true,
    "note": ""
@@ -244,7 +153,7 @@
    "away": "ヘタフェ",
    "players": "久保建英",
    "derby": false,
-   "likely": 0.52,
+   "likely": 0.32,
    "league": "ラ・リーガ",
    "jp": true,
    "note": ""
@@ -335,7 +244,7 @@
    "away": "フランクフルト",
    "players": "堂安律・小杉啓太",
    "derby": false,
-   "likely": 0.5,
+   "likely": 0.33,
    "league": "ブンデスリーガ",
    "jp": true,
    "note": ""
@@ -400,7 +309,7 @@
    "away": "バルセロナ",
    "players": "佐藤龍之介",
    "derby": false,
-   "likely": 0.4,
+   "likely": 0.43,
    "league": "ラ・リーガ",
    "jp": true,
    "note": ""
@@ -452,7 +361,7 @@
    "away": "レアル・ソシエダ",
    "players": "久保建英",
    "derby": false,
-   "likely": 0.52,
+   "likely": 0.32,
    "league": "ラ・リーガ",
    "jp": true,
    "note": ""
@@ -465,7 +374,7 @@
    "away": "カーザ・ピア",
    "players": "福井太智",
    "derby": false,
-   "likely": 0.67,
+   "likely": 0.95,
    "league": "プリメイラ・リーガ",
    "jp": true,
    "note": ""
@@ -478,7 +387,7 @@
    "away": "トゥウェンテ",
    "players": "渡辺剛",
    "derby": false,
-   "likely": 0.44,
+   "likely": 0.3,
    "league": "エールディヴィジ",
    "jp": true,
    "note": ""
@@ -491,7 +400,7 @@
    "away": "イプスウィッチ",
    "players": "三笘薫・前田大然",
    "derby": true,
-   "likely": 0.38,
+   "likely": 0.24,
    "league": "プレミア",
    "jp": true,
    "note": ""
@@ -517,7 +426,7 @@
    "away": "カリアリ",
    "players": "菅原由勢",
    "derby": false,
-   "likely": 0.3,
+   "likely": 0.53,
    "league": "セリエA",
    "jp": true,
    "note": ""
@@ -660,7 +569,7 @@
    "away": "ブレントフォード",
    "players": "前田大然",
    "derby": false,
-   "likely": 0.38,
+   "likely": 0.24,
    "league": "プレミア",
    "jp": true,
    "note": ""
@@ -689,6 +598,45 @@
    "likely": 0.7,
    "league": "プレミア",
    "jp": false,
+   "note": ""
+  },
+  {
+   "day": "2026-12-27",
+   "date": "12/27(日) 23:00",
+   "start": 23.0,
+   "home": "コヴェントリー",
+   "away": "チェルシー",
+   "players": "坂元達裕",
+   "derby": false,
+   "likely": 0.95,
+   "league": "プレミア",
+   "jp": true,
+   "note": ""
+  },
+  {
+   "day": "2026-12-27",
+   "date": "12/28(月) 1:30",
+   "start": 25.5,
+   "home": "マンチェスター・ユナイテッド",
+   "away": "ノッティンガム・フォレスト",
+   "players": "",
+   "derby": false,
+   "likely": 0.7,
+   "league": "プレミア",
+   "jp": false,
+   "note": ""
+  },
+  {
+   "day": "2026-12-27",
+   "date": "12/28(月) 4:00",
+   "start": 28.0,
+   "home": "クリスタル・パレス",
+   "away": "アーセナル",
+   "players": "鎌田大地・冨安健洋",
+   "derby": false,
+   "likely": 0.86,
+   "league": "プレミア",
+   "jp": true,
    "note": ""
   }
  ]
