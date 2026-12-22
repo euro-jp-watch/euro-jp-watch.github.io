@@ -4,4 +4,8 @@
     <loc>https://euro-jp-watch.github.io/</loc>
     <changefreq>weekly</changefreq>
   </url>
+  <url>
+    <loc>https://euro-jp-watch.github.io/weekend.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>
