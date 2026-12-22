@@ -2,8 +2,8 @@ name: Update match data
 
 on:
   schedule:
-    # 毎週日曜 21:00 JST (12:00 UTC) に更新
-    - cron: "0 12 * * 0"
+    # 毎週金曜 9:00 JST (0:00 UTC) に更新
+    - cron: "0 0 * * 5"
   workflow_dispatch:
 
 permissions:
