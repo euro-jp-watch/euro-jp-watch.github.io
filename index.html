@@ -107,7 +107,7 @@ function score(g){
 function render(){
  bedLabel.textContent=fmt(+bed.value);
  const wr=weekRange();
- let list=games.map(g=>({...g,s:score(g),big6:BIG6.includes(g.home)||BIG6.includes(g.away)})).filter(g=>{
+ const now=new Date();let list=games.map(g=>({...g,s:score(g),big6:BIG6.includes(g.home)||BIG6.includes(g.away)})).filter(g=>{if(g.day){const d=new Date(g.day+'T00:00:00+09:00');d.setMinutes(d.getMinutes()+Math.round(g.start*60)+120);if(d<now)return false;}
    if(week!=="all"){const d=gameDay(g);if(!d)return false;
      if(week==="this"&&!(d>=wr.monday&&d<wr.nextMonday))return false;
      if(week==="next"&&!(d>=wr.nextMonday&&d<wr.afterNext))return false;}
