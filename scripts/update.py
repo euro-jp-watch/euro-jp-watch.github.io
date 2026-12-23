@@ -3,6 +3,7 @@
 
 環境変数 FOOTBALL_DATA_TOKEN にAPIトークンを設定すること。
 """
+import hashlib
 import json
 import re
 import os
@@ -12,6 +13,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 JST = timezone(timedelta(hours=9))
+UTC = timezone.utc
+SITE_URL = "https://euro-jp-watch.github.io/"
 COMPETITIONS = {
     "PL": "プレミア",
     "BL1": "ブンデスリーガ",
@@ -185,7 +188,110 @@ def compute_likely(teams, surnames, now):
     return result
 
 
+def game_kickoff_utc(g):
+    """試合dictからキックオフ時刻（UTC aware datetime）を得る。
+    kickoff フィールドがあればそれを使い、無ければ day（表示上の日付）+
+    start（深夜は24+時）から復元する。"""
+    if g.get("kickoff"):
+        return datetime.fromisoformat(
+            g["kickoff"].replace("Z", "+00:00")).astimezone(UTC)
+    if g.get("day"):
+        day = datetime.fromisoformat(g["day"]).replace(tzinfo=JST)
+        return (day + timedelta(hours=g["start"])).astimezone(UTC)
+    # 旧形式: date "12/13(日) 0:00"（実日付・JST）から復元。年は現在から推定。
+    m = re.match(r"(\d+)/(\d+)\(.\)\s*(\d+):(\d+)", g["date"])
+    now = datetime.now(JST)
+    dt = datetime(now.year, int(m.group(1)), int(m.group(2)),
+                  int(m.group(3)), int(m.group(4)), tzinfo=JST)
+    if dt < now - timedelta(days=180):
+        dt = dt.replace(year=dt.year + 1)
+    elif dt > now + timedelta(days=180):
+        dt = dt.replace(year=dt.year - 1)
+    return dt.astimezone(UTC)
+
+
+def ics_escape(text):
+    return (str(text).replace("\\", "\\\\").replace(";", "\\;")
+            .replace(",", "\\,").replace("\r\n", "\\n").replace("\n", "\\n"))
+
+
+def ics_fold(line):
+    """RFC 5545: 1行75オクテット以内に折り返す（継続行は先頭に空白）。"""
+    out, cur = [], ""
+    for ch in line:
+        if len((cur + ch).encode("utf-8")) > 75:
+            out.append(cur)
+            cur = " " + ch
+        else:
+            cur += ch
+    out.append(cur)
+    return out
+
+
+def build_ics(games, now=None):
+    """日本人選手が出る試合（jp=true）だけの iCalendar 文字列を作る。"""
+    now = now or datetime.now(UTC)
+    stamp = now.astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//euro-jp-watch//Japanese Players Watch//JA",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:欧州サッカー 日本人選手ウォッチ",
+        "X-WR-CALDESC:日本人選手が出る欧州サッカーの試合予定（毎週金曜更新）",
+        "REFRESH-INTERVAL;VALUE=DURATION:P1D",
+        "X-PUBLISHED-TTL:P1D",
+    ]
+    for g in games:
+        if not g.get("jp"):
+            continue
+        kickoff = game_kickoff_utc(g)
+        end = kickoff + timedelta(hours=2)
+        uid_src = f"{kickoff.isoformat()}|{g['home']}|{g['away']}"
+        uid = hashlib.sha1(uid_src.encode("utf-8")).hexdigest()[:20]
+        title = f"{g['home']} × {g['away']}"
+        if g.get("players"):
+            title += f"（{g['players']}）"
+        desc = f"{g.get('league', '')}\n{SITE_URL}"
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{uid}@euro-jp-watch.github.io",
+            f"DTSTAMP:{stamp}",
+            f"DTSTART:{kickoff.strftime('%Y%m%dT%H%M%SZ')}",
+            f"DTEND:{end.strftime('%Y%m%dT%H%M%SZ')}",
+            f"SUMMARY:{ics_escape(title)}",
+            f"DESCRIPTION:{ics_escape(desc)}",
+            f"URL:{SITE_URL}",
+            "END:VEVENT",
+        ]
+    lines.append("END:VCALENDAR")
+    folded = []
+    for line in lines:
+        folded.extend(ics_fold(line))
+    return "\r\n".join(folded) + "\r\n"
+
+
+def write_ics(games, path=None):
+    path = path or os.path.join(os.path.dirname(__file__), "..", "calendar.ics")
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(build_ics(games))
+    return sum(1 for g in games if g.get("jp"))
+
+
+def ics_only():
+    """既存 data.json から calendar.ics だけ生成する（APIキー不要のテスト用）。"""
+    base = os.path.join(os.path.dirname(__file__), "..")
+    with open(os.path.join(base, "data.json"), encoding="utf-8") as f:
+        games = json.load(f)["games"]
+    n = write_ics(games)
+    print(f"calendar.ics に{n}試合を書き出した")
+    return 0
+
+
 def main():
+    if "--ics-only" in sys.argv:
+        return ics_only()
     token = os.environ.get("FOOTBALL_DATA_TOKEN")
     if not token:
         print("FOOTBALL_DATA_TOKEN が未設定", file=sys.stderr)
@@ -237,6 +343,7 @@ def main():
                 "league": league,
                 "jp": bool(players),
                 "note": "",
+                "kickoff": kickoff.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "_sort": kickoff.isoformat(),
             })
 
@@ -251,7 +358,8 @@ def main():
     path = os.path.join(os.path.dirname(__file__), "..", "data.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    print(f"{len(games)}試合を書き出した")
+    n = write_ics(games)
+    print(f"{len(games)}試合を書き出した（calendar.ics: {n}試合）")
     return 0
 
 
