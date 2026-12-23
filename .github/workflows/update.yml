@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name "euro-jp-watch-bot"
           git config user.email "actions@github.com"
-          git add data.json
+          git add data.json calendar.ics
           if git diff --cached --quiet; then
             echo "変更なし"
           else
