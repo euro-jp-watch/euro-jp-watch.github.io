@@ -9,244 +9,319 @@ X-WR-CALDESC:日本人選手が出る欧州サッカーの試合予定（
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:4c3ab77b2435eb68ef47@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261212T150000Z
-DTEND:20261212T170000Z
-SUMMARY:Ipswich Town FC × ニューカッスル（前田大然）
+UID:f60baaf963f03358edf2@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261226T123000Z
+DTEND:20261226T143000Z
+SUMMARY:アストン・ヴィラ × リーズ（鈴木彩艶・田中碧）
 DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:ee882a198a23dd432550@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261212T150000Z
-DTEND:20261212T170000Z
-SUMMARY:リヴァプール × リーズ（遠藤航・田中碧）
+UID:c9d0c0352750512a5ada@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261226T150000Z
+DTEND:20261226T170000Z
+SUMMARY:フラム × ブライトン（三笘薫）
 DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:ec68a74f9fb5e26860ac@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261212T194500Z
-DTEND:20261212T214500Z
-SUMMARY:ル・アーヴル × ル・マン（瀬古歩夢）
-DESCRIPTION:リーグ・アン\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:83fb1665c937d18ed305@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261213T140000Z
-DTEND:20261213T160000Z
-SUMMARY:ブライトン × エヴァートン（三笘薫）
+UID:f4f7b89ee005d472f85c@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261226T150000Z
+DTEND:20261226T170000Z
+SUMMARY:イプスウィッチ × ブレントフォード（前田大然）
 DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:4dc1885443dd2f33116e@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261213T140000Z
-DTEND:20261213T160000Z
-SUMMARY:ロリアン × リール（上田綺世）
-DESCRIPTION:リーグ・アン\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:521b15cdd553bb38480f@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261213T143000Z
-DTEND:20261213T163000Z
-SUMMARY:マインツ × フライブルク（佐野海舟・鈴木唯人・
- 山本理仁・後藤啓介）
-DESCRIPTION:ブンデスリーガ\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:c480289f3bdfb48959f8@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261213T161500Z
-DTEND:20261213T181500Z
-SUMMARY:Stade Rennais FC 1901 × モナコ（南野拓実）
-DESCRIPTION:リーグ・アン\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:6d4b837042a98151a604@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261213T163000Z
-DTEND:20261213T183000Z
-SUMMARY:コヴェントリー × アストン・ヴィラ（坂元達裕・
- 鈴木彩艶）
+UID:5e0d3777339cf546426b@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261226T173000Z
+DTEND:20261226T193000Z
+SUMMARY:ハル・シティ × リヴァプール（守田英正・遠藤航
+ ）
 DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:f971ed2e2607bea6068f@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261213T163000Z
-DTEND:20261213T183000Z
-SUMMARY:ホッフェンハイム × バイエルン（町田浩樹・伊藤
- 洋輝）
-DESCRIPTION:ブンデスリーガ\nhttps://euro-jp-watch.github.io/
+UID:05bed92a013ce08d0a05@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261227T140000Z
+DTEND:20261227T160000Z
+SUMMARY:コヴェントリー × チェルシー（坂元達裕）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:266d21250847af8c3a0f@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261213T173000Z
-DTEND:20261213T193000Z
-SUMMARY:レアル・ソシエダ × ヘタフェ（久保建英）
+UID:1de4658ff0faeebd2b64@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261227T190000Z
+DTEND:20261227T210000Z
+SUMMARY:クリスタル・パレス × アーセナル（鎌田大地・冨
+ 安健洋）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:f3ab09aff01179ab0ff2@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261228T184500Z
+DTEND:20261228T204500Z
+SUMMARY:ジル・ヴィセンテ × アロウカ（福井太智）
+DESCRIPTION:プリメイラ・リーガ\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:67accee25a44a922c6c8@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261229T193000Z
+DTEND:20261229T213000Z
+SUMMARY:ハル・シティ × リーズ（守田英正・田中碧）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:c2d0c1fa85cc13b812f6@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261229T193000Z
+DTEND:20261229T213000Z
+SUMMARY:トッテナム × ブライトン（三笘薫）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:5c5a7e29f11e5a789944@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261230T193000Z
+DTEND:20261230T213000Z
+SUMMARY:コヴェントリー × ブレントフォード（坂元達裕）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:076843e7d8eb19f080fe@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261230T193000Z
+DTEND:20261230T213000Z
+SUMMARY:クリスタル・パレス × ボーンマス（鎌田大地・冨
+ 安健洋）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:6f51d9444df9fa8305d5@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261230T201500Z
+DTEND:20261230T221500Z
+SUMMARY:アストン・ヴィラ × リヴァプール（鈴木彩艶・遠
+ 藤航）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:ee5403a27d50dcfdb175@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20261230T201500Z
+DTEND:20261230T221500Z
+SUMMARY:イプスウィッチ × チェルシー（前田大然）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:9d677dc5f1ac4671969f@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270101T200000Z
+DTEND:20270101T220000Z
+SUMMARY:リーズ × エヴァートン（田中碧）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:a0d54713ee3e54decd09@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270102T113000Z
+DTEND:20270102T133000Z
+SUMMARY:カリアリ × ジェノア（菅原由勢）
+DESCRIPTION:セリエA\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:2c7415c71b964eabca5c@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270102T123000Z
+DTEND:20270102T143000Z
+SUMMARY:ブライトン × マンチェスター・ユナイテッド（三
+ 笘薫）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:c1e58197ccce18969ae6@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270102T150000Z
+DTEND:20270102T170000Z
+SUMMARY:ブレントフォード × クリスタル・パレス（鎌田大
+ 地・冨安健洋）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:9bd515941bbce9b01a7c@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270102T150000Z
+DTEND:20270102T170000Z
+SUMMARY:アーセナル × イプスウィッチ（前田大然）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:2439caf6784c84ff5bc8@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270102T150000Z
+DTEND:20270102T170000Z
+SUMMARY:サンダーランド × ハル・シティ（守田英正）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:120f4e9e79132853f130@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270102T150000Z
+DTEND:20270102T170000Z
+SUMMARY:リヴァプール × コヴェントリー（遠藤航・坂元達
+ 裕）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:8411c13f8804bf13cf0a@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270102T151500Z
+DTEND:20270102T171500Z
+SUMMARY:レバンテ × バレンシア（佐藤龍之介）
 DESCRIPTION:ラ・リーガ\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:d415714ddfa5c698cca3@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261213T190000Z
-DTEND:20261213T210000Z
-SUMMARY:クリスタル・パレス × マンチェスター・ユナイテ
- ッド（鎌田大地・冨安健洋）
+UID:356e8fba2536e94177d5@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270102T173000Z
+DTEND:20270102T193000Z
+SUMMARY:ボーンマス × アストン・ヴィラ（鈴木彩艶）
 DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:a85f2596c08c9fcaaf6b@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261213T194500Z
-DTEND:20261213T214500Z
-SUMMARY:リヨン × Olympique de Marseille（中村敬斗）
-DESCRIPTION:リーグ・アン\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:1d0e444bda1aef73749c@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261214T200000Z
-DTEND:20261214T220000Z
-SUMMARY:ハル・シティ × トッテナム（守田英正）
-DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:09631e372e04892ddb5b@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261218T193000Z
-DTEND:20261218T213000Z
-SUMMARY:バイエルン × SV Werder Bremen（伊藤洋輝）
-DESCRIPTION:ブンデスリーガ\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:86b85033516a508934cb@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261219T123000Z
-DTEND:20261219T143000Z
-SUMMARY:Brentford FC × ニューカッスル（前田大然）
-DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:68e8adca4c7647c7bcbb@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261219T143000Z
-DTEND:20261219T163000Z
-SUMMARY:マインツ × 1. FC Köln（佐野海舟）
-DESCRIPTION:ブンデスリーガ\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:a9957a257c266606839b@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261219T150000Z
-DTEND:20261219T170000Z
-SUMMARY:リーズ × Fulham FC（田中碧）
-DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:eefeb30cebe7aef82fad@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261219T150000Z
-DTEND:20261219T170000Z
-SUMMARY:マンチェスター・シティ × ハル・シティ（守田英
- 正）
-DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:2e5fa3764bc2576690f2@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261219T150000Z
-DTEND:20261219T170000Z
-SUMMARY:ボーンマス × コヴェントリー（坂元達裕）
-DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:99433083bdc64218356b@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261219T173000Z
-DTEND:20261219T193000Z
-SUMMARY:リヴァプール × トッテナム（遠藤航）
-DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
-URL:https://euro-jp-watch.github.io/
-END:VEVENT
-BEGIN:VEVENT
-UID:6ef8d4b965a027b3a08c@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261219T200000Z
-DTEND:20261219T220000Z
-SUMMARY:FC Barcelona × レアル・ソシエダ（久保建英）
+UID:fc75796a167e6f4fbc38@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270102T173000Z
+DTEND:20270102T193000Z
+SUMMARY:レアル・ソシエダ × オサスナ（久保建英）
 DESCRIPTION:ラ・リーガ\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:505b2db7b8a9bc5d2db6@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261220T140000Z
-DTEND:20261220T160000Z
-SUMMARY:ブライトン × Ipswich Town FC（三笘薫）
+UID:af23f4070ba72f5be553@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270102T200000Z
+DTEND:20270102T220000Z
+SUMMARY:モナコ × ニース（南野拓実）
+DESCRIPTION:リーグ・アン\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:7f943562bf756b72d38c@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270103T140000Z
+DTEND:20270103T160000Z
+SUMMARY:ル・マン × リヨン（中村敬斗）
+DESCRIPTION:リーグ・アン\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:2464640121a08433608a@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270103T161500Z
+DTEND:20270103T181500Z
+SUMMARY:パリFC × ル・アーヴル（瀬古歩夢）
+DESCRIPTION:リーグ・アン\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:294ed545c5c603aef1bb@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270103T161500Z
+DTEND:20270103T181500Z
+SUMMARY:リール × ストラスブール（上田綺世）
+DESCRIPTION:リーグ・アン\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:966d80120a2677408999@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270105T193000Z
+DTEND:20270105T213000Z
+SUMMARY:ブライトン × ボーンマス（三笘薫）
 DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:1fa22a897b1769282182@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261220T140000Z
-DTEND:20261220T160000Z
-SUMMARY:サンダーランド × クリスタル・パレス（鎌田大地
- ・冨安健洋）
+UID:076f50abb1f2f20406eb@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270105T193000Z
+DTEND:20270105T213000Z
+SUMMARY:ノッティンガム・フォレスト × ハル・シティ（守
+ 田英正）
 DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:2b5459a7df98a46386d7@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261220T143000Z
-DTEND:20261220T163000Z
-SUMMARY:フライブルク × VfB Stuttgart（鈴木唯人・山本理仁
- ・後藤啓介）
-DESCRIPTION:ブンデスリーガ\nhttps://euro-jp-watch.github.io/
+UID:f0554605ac9bf9ad51c5@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270105T193000Z
+DTEND:20270105T213000Z
+SUMMARY:エヴァートン × アストン・ヴィラ（鈴木彩艶）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:4f4e58344885d2c97a5a@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261220T163000Z
-DTEND:20261220T183000Z
-SUMMARY:1. FC Union Berlin × ホッフェンハイム（町田浩樹）
-DESCRIPTION:ブンデスリーガ\nhttps://euro-jp-watch.github.io/
+UID:dcfd5f77181fbbd97042@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270105T201500Z
+DTEND:20270105T221500Z
+SUMMARY:サンダーランド × リヴァプール（遠藤航）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 BEGIN:VEVENT
-UID:266925b2913d30d1bb6d@euro-jp-watch.github.io
-DTSTAMP:20261223T095013Z
-DTSTART:20261220T183000Z
-DTEND:20261220T203000Z
-SUMMARY:シャルケ × Borussia Mönchengladbach（田中聡）
-DESCRIPTION:ブンデスリーガ\nhttps://euro-jp-watch.github.io/
+UID:44d276038d7bc8c1c81f@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270106T193000Z
+DTEND:20270106T213000Z
+SUMMARY:クリスタル・パレス × チェルシー（鎌田大地・冨
+ 安健洋）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:367312f887914e5a83a2@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270106T193000Z
+DTEND:20270106T213000Z
+SUMMARY:イプスウィッチ × コヴェントリー（前田大然・坂
+ 元達裕）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
+URL:https://euro-jp-watch.github.io/
+END:VEVENT
+BEGIN:VEVENT
+UID:3ce9912c98d5834ddba3@euro-jp-watch.github.io
+DTSTAMP:20261223T095522Z
+DTSTART:20270106T201500Z
+DTEND:20270106T221500Z
+SUMMARY:リーズ × マンチェスター・シティ（田中碧）
+DESCRIPTION:プレミア\nhttps://euro-jp-watch.github.io/
 URL:https://euro-jp-watch.github.io/
 END:VEVENT
 END:VCALENDAR
