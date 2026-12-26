@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夜野ユーロの4コマ｜欧州サッカー日本人選手ウォッチ</title>
+<meta name="description" content="欧州サッカーを深夜に観る女の子・夜野ユーロのAI 4コマ漫画バックナンバー。日本人選手ウォッチの公式キャラクターが、週末の試合と深夜観戦の日々を描きます。毎日20:30にXで新作公開中。">
+<link rel="canonical" href="https://euro-jp-watch.github.io/comic.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="夜野ユーロの4コマ｜欧州サッカー日本人選手ウォッチ">
+<meta property="og:description" content="深夜観戦ガール・夜野ユーロのAI 4コマ漫画バックナンバー。">
+<meta property="og:url" content="https://euro-jp-watch.github.io/comic.html">
+<meta property="og:image" content="https://euro-jp-watch.github.io/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--bg:#0b1020;--card:#151c33;--text:#eef2ff;--mut:#aab6d3;--acc:#37d99a;--line:#2a3557}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(160deg,#0b1020,#101a38);color:var(--text)}
+.wrap{max-width:880px;margin:auto;padding:28px 18px 48px}h1{font-size:26px;margin:0 0 8px}.sub{color:var(--mut);line-height:1.7}
+.hero{display:flex;gap:16px;align-items:center}.hero img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}.card img{width:100%;border-radius:12px;display:block}
+.day{font-weight:800;margin:0 0 10px}.note{font-size:13px;color:var(--mut);line-height:1.7}a{color:#7dd7ff}
+@media(max-width:640px){.wrap{padding:16px 12px 32px}h1{font-size:20px}.hero img{width:72px;height:72px}}
+</style></head><body><div class="wrap">
+<p class="note"><a href="./">← 試合一覧に戻る</a>｜<a href="guide.html">観戦ガイド</a></p>
+<div class="hero">
+<img src="img/euro.jpg" alt="夜野ユーロ">
+<div>
+<h1>夜野ユーロの4コマ</h1>
+<p class="sub">欧州サッカーを深夜に観る女の子・夜野ユーロのAI 4コマ漫画。新作は毎日20:30に <a href="https://x.com/eurojp_watch" rel="noopener" target="_blank">X（@eurojp_watch）</a> で公開中。ここではバックナンバーがまとめて読めます。</p>
+</div>
+</div>
+<div class="grid" id="grid"></div>
+<p class="note">試合の放送・配信予定は<a href="./">トップページ</a>で。どのサービスで見れるかは<a href="guide.html">観戦ガイド</a>へ。</p>
+</div>
+<script>
+const grid=document.getElementById('grid');
+for(let d=14;d>=1;d--){
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<p class="day">Day ${d}</p><img src="comics/day${d}.jpg" alt="夜野ユーロの4コマ Day ${d}" loading="lazy">`;
+  grid.appendChild(c);
+}
+</script>
+</body></html>

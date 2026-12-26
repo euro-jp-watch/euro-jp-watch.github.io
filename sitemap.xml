@@ -12,4 +12,8 @@
     <loc>https://euro-jp-watch.github.io/guide.html</loc>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://euro-jp-watch.github.io/comic.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>
