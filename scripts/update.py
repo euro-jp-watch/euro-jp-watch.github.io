@@ -381,6 +381,12 @@ def main():
             in_europe = (zone_map.get(home.lower()) or
                          zone_map.get(away.lower()))
             effrank = 1 if in_europe else LEAGUE_RANK.get(code, 9)
+            # 対決判定とキャップ数は「出る見込みのある選手」だけで見る
+            # （likely 0.3未満＝ベンチ外続き・負傷中は数えない。2026-12-31決定）
+            def active(ps):
+                return [p for p in ps if likely_map.get(p, 0.7) >= 0.3]
+            home_active, away_active = active(home_players), active(away_players)
+            capped = (home_active + away_active) or players
             games.append({
                 "day": view_day.isoformat(),
                 "date": f"{kickoff.month}/{kickoff.day}({WEEKDAYS[kickoff.weekday()]}) "
@@ -389,9 +395,9 @@ def main():
                 "home": ja_name(home, names_ja),
                 "away": ja_name(away, names_ja),
                 "players": "・".join(players),
-                "derby": bool(home_players and away_players),
+                "derby": bool(home_active and away_active),
                 "likely": max([likely_map.get(p, 0.7) for p in players], default=0.7),
-                "maxcaps": max([caps_map.get(p, 0) for p in players], default=0),
+                "maxcaps": max([caps_map.get(p, 0) for p in capped], default=0),
                 "effrank": effrank,
                 "league": league,
                 "jp": bool(players),
