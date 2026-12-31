@@ -28,6 +28,12 @@ COMPETITIONS = {
 }
 BIG6_KEYWORDS = ["arsenal", "chelsea", "liverpool",
                  "manchester city", "manchester united", "tottenham"]
+# リーグランク（UEFA係数ベース。index.html の LRANK と一致させる）
+LEAGUE_RANK = {"PL": 1, "SA": 2, "PD": 3, "BL1": 4, "FL1": 5,
+               "DED": 6, "PPL": 7, "ELC": 8, "CL": 0}
+# 各リーグの欧州カップ圏: (CL圏の順位上限, EL圏の順位上限)
+EUROPE_ZONES = {"PL": (4, 5), "BL1": (4, 6), "PD": (4, 6), "SA": (4, 6),
+                "FL1": (3, 5), "DED": (2, 4), "PPL": (1, 3), "ELC": (0, 0)}
 # 日本人がいなくても参考表示する注目クラブ（レアル・バルサ）
 NOTABLE = {"PL": BIG6_KEYWORDS, "PD": ["real madrid", "barcelona"]}
 WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"]
@@ -37,7 +43,8 @@ def load_players():
     with open(os.path.join(os.path.dirname(__file__), "..", "players.json"),
               encoding="utf-8") as f:
         data = json.load(f)
-    return data["teams"], data.get("team_names_ja", {}), data.get("surnames", {})
+    return (data["teams"], data.get("team_names_ja", {}),
+            data.get("surnames", {}), data.get("caps", {}))
 
 
 def keyword_match(keyword, name):
@@ -68,6 +75,40 @@ def fetch_matches(token, code, date_from, date_to):
     req = urllib.request.Request(url, headers={"X-Auth-Token": token})
     with urllib.request.urlopen(req, timeout=30) as res:
         return json.load(res).get("matches", [])
+
+
+def fetch_standings(token, code):
+    url = f"https://api.football-data.org/v4/competitions/{code}/standings"
+    req = urllib.request.Request(url, headers={"X-Auth-Token": token})
+    with urllib.request.urlopen(req, timeout=30) as res:
+        return json.load(res).get("standings", [])
+
+
+def europe_zone_teams(token, code):
+    """順位表から {チーム名(小文字): 'CL'|'EL'} を作る。失敗時は空dict。"""
+    zones = EUROPE_ZONES.get(code)
+    if not zones or zones == (0, 0):
+        return {}
+    cl_max, el_max = zones
+    try:
+        standings = fetch_standings(token, code)
+    except Exception as e:
+        print(f"{code}: standings取得失敗 {e}", file=sys.stderr)
+        return {}
+    result = {}
+    for s in standings:
+        if s.get("type") != "TOTAL":
+            continue
+        for row in s.get("table", []):
+            pos = row.get("position") or 0
+            name = (row.get("team") or {}).get("name", "").lower()
+            if not name:
+                continue
+            if pos <= cl_max:
+                result[name] = "CL"
+            elif pos <= el_max:
+                result[name] = "EL"
+    return result
 
 
 def sportapi_get(key, path):
@@ -296,7 +337,7 @@ def main():
     if not token:
         print("FOOTBALL_DATA_TOKEN が未設定", file=sys.stderr)
         return 1
-    teams, names_ja, surnames = load_players()
+    teams, names_ja, surnames, caps_map = load_players()
     now = datetime.now(JST)
     date_from = now.strftime("%Y-%m-%d")
     date_to = (now + timedelta(days=14)).strftime("%Y-%m-%d")
@@ -310,6 +351,8 @@ def main():
         except Exception as e:  # 無料枠外の大会などはスキップ
             print(f"{code}: 取得失敗 {e}", file=sys.stderr)
             continue
+        time.sleep(7)
+        zone_map = europe_zone_teams(token, code) if code != "CL" else {}
         for m in matches:
             if m.get("status") in ("FINISHED", "CANCELLED", "POSTPONED"):
                 continue
@@ -328,8 +371,16 @@ def main():
             start = kickoff.hour + kickoff.minute / 60
             if start < 12:
                 start += 24
-            players = home_players + away_players
+            # 選手名の並びは日本代表キャップ数の多い順（2026-12-31 ユーザー決定。
+            # 同じ試合内は同一リーグなのでキャップ数のみで並べる）
+            players = sorted(home_players + away_players,
+                               key=lambda p: -caps_map.get(p, 0))
             view_day = kickoff.date() - timedelta(days=1) if kickoff.hour < 12 else kickoff.date()
+            # 実効リーグランク: CL/EL圏のチームがいる試合は上位リーグと同等（=1）
+            # に繰り上げる（2026-12-31 ユーザー補足ルール）
+            in_europe = (zone_map.get(home.lower()) or
+                         zone_map.get(away.lower()))
+            effrank = 1 if in_europe else LEAGUE_RANK.get(code, 9)
             games.append({
                 "day": view_day.isoformat(),
                 "date": f"{kickoff.month}/{kickoff.day}({WEEKDAYS[kickoff.weekday()]}) "
@@ -340,6 +391,8 @@ def main():
                 "players": "・".join(players),
                 "derby": bool(home_players and away_players),
                 "likely": max([likely_map.get(p, 0.7) for p in players], default=0.7),
+                "maxcaps": max([caps_map.get(p, 0) for p in players], default=0),
+                "effrank": effrank,
                 "league": league,
                 "jp": bool(players),
                 "note": "",
